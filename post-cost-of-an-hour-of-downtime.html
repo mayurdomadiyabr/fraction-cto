@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What an hour of downtime costs you, before you buy uptime — Fraction</title>
+  <meta name="description" content="Calculate what an hour of downtime costs your startup, then use it to decide how much reliability, on-call and redundancy to pay for." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="What an hour of downtime costs you, before you buy uptime — Fraction" />
+  <meta property="og:description" content="Calculate what an hour of downtime costs your startup, then use it to decide how much reliability, on-call and redundancy to pay for." />
+  <meta property="og:url" content="https://getfractioncto.com/post-cost-of-an-hour-of-downtime" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-11-29T06:39:53.798Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Pricing the work" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What an hour of downtime costs you, before you buy uptime — Fraction" />
+  <meta name="twitter:description" content="Calculate what an hour of downtime costs your startup, then use it to decide how much reliability, on-call and redundancy to pay for." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-cost-of-an-hour-of-downtime" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What an hour of downtime costs you, before you buy uptime",
+  "description": "Calculate what an hour of downtime costs your startup, then use it to decide how much reliability, on-call and redundancy to pay for.",
+  "datePublished": "2026-11-29T06:39:53.798Z",
+  "dateModified": "2026-11-29T06:39:53.798Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-cost-of-an-hour-of-downtime"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Pricing the work",
+  "wordCount": 1311,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "What an hour of downtime costs you, before you buy uptime", "item": "https://getfractioncto.com/post-cost-of-an-hour-of-downtime" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Pricing the work</span>
+      <h1>What an hour of downtime costs you, before you buy uptime</h1>
+      <div class="post-meta"><span>Nov 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Every reliability proposal eventually reaches the same question: is this worth the money? A second region, a better on-call setup, a paid monitoring tool, a month of the team fixing flaky infrastructure instead of shipping. You cannot answer that without knowing what an hour of downtime costs you, and most founders have never worked it out.</p>
+<p>The short answer: an hour of downtime costs you the revenue you cannot collect, the customers it pushes toward leaving, the contract credits you owe, and the team time spent on the incident and the clean-up. For most early B2B companies, the first number is small and the second one is what matters. Work out your own figure in an afternoon, then use it to decide how much reliability to buy.</p>
+<h2>Why industry numbers do not help</h2>
+<p>You will find large per-minute downtime figures quoted all over the internet. They are usually old, usually based on large enterprises, and often from vendors selling uptime. A seed-stage SaaS company with 60 customers does not lose thousands of dollars a minute, and pretending it does leads to over-buying reliability you cannot afford.</p>
+<p>Your number is specific to your product, your customers, and your contracts. That is good news: it means you can calculate it.</p>
+<h2>The four parts of the cost</h2>
+<h3>1. Lost revenue during the outage</h3>
+<p>If customers pay a subscription, an hour of downtime usually costs you nothing directly; they paid for the month already. If you take a cut of transactions, process orders, or charge per use, you lose the revenue that would have flowed in that hour. Some of it comes back later when people retry, some of it does not.</p>
+<p>To estimate: take revenue per hour in your busiest period, and multiply by the share you believe does not come back. For a marketplace, that might be 30 to 50 percent. For a subscription tool, it might be close to zero. These are rules of thumb; check your own data after the next incident.</p>
+<h3>2. Churn risk</h3>
+<p>This is the big one for most B2B companies. One outage rarely loses a customer. A pattern of them, especially during a customer&#39;s busy period, does. Estimate it like this: how many customers would seriously consider leaving after an outage of this length at a bad time, times their annual contract value, times a probability you are honest about.</p>
+<h3>3. Contract credits</h3>
+<p>If your contracts include an uptime SLA, an outage can trigger service credits. Read your actual contracts. Many early companies have signed enterprise paper with 99.9 percent commitments without noticing that 99.9 percent allows only about 43 minutes of downtime a month. The <a href="https://sre.google/sre-book/availability-table/">Google SRE availability table</a> is a useful reference for what each level of nines allows.</p>
+<h3>4. Team time</h3>
+<p>An incident pulls in engineers, a founder, and often customer success, then there is the post-incident review and the follow-up work. Price that at loaded cost. It is often bigger than people expect, because an hour of outage can easily mean a day of disrupted work across the team.</p>
+<h2>A worked example</h2>
+<p>This is an illustrative composite. A Series A B2B platform has 120 customers, an average contract of $30,000 a year, and an SLA promising 99.9 percent monthly uptime with a 10 percent credit for a breach. It has a two-hour outage on a weekday afternoon.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Estimate</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lost revenue</td>
+<td>Subscription only, none lost directly</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>SLA credits</td>
+<td>8 enterprise customers on the SLA, monthly fee $2,500, 10% credit</td>
+<td>$2,000</td>
+</tr>
+<tr>
+<td>Churn risk</td>
+<td>3 customers at risk, 15% chance each leaves, $30,000 each</td>
+<td>$13,500</td>
+</tr>
+<tr>
+<td>Team time</td>
+<td>5 people, one day each, $900 loaded per day</td>
+<td>$4,500</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about $20,000</strong></td>
+</tr>
+</tbody></table>
+<p>So an outage of that length, at that time, costs this company something like $10,000 an hour. If they average one such incident a quarter, that is roughly $80,000 a year of expected cost. That is the budget ceiling for reliability work aimed at preventing it, not the floor.</p>
+<h2>Using the number to decide what to buy</h2>
+<p>Now the reliability conversation becomes a pricing conversation.</p>
+<p><strong>If a fix costs much less than the expected annual downtime cost, do it.</strong> Better alerting, a runbook, and a proper on-call rota often cost a few thousand dollars and cut incident length in half. That is an easy decision. The detail on when to pay for this kind of tooling is in <a href="/post-flying-blind-in-prod-when-to-pay-for-observability">when to pay for observability</a>.</p>
+<p><strong>If a fix costs more than the expected cost, wait or find a cheaper fix.</strong> A multi-region active-active setup can cost more each year in engineering and cloud spend than the outages it prevents at an early stage. It may be right later. It is often wrong now.</p>
+<p><strong>Spend on duration before frequency.</strong> For most early companies, the cheapest wins come from detecting outages faster and recovering faster, not from preventing every possible failure. A two-hour outage that becomes a twenty-minute outage cuts most of the cost.</p>
+<p><strong>Use an error budget to stop arguing.</strong> Google&#39;s SRE practice of agreeing a target and an <a href="https://sre.google/workbook/error-budget-policy/">error budget policy</a> turns &quot;should we stop and fix reliability&quot; from an opinion into a rule. When you have burned the budget, reliability work comes first. If that tension sounds familiar, see <a href="/post-feature-freeze-reliability">freeze features and fix reliability, or keep shipping</a>.</p>
+<h2>Mistakes to avoid</h2>
+<ul>
+<li><strong>Using a single average.</strong> An hour at 3am on a Sunday and an hour during a customer&#39;s month-end close are different numbers. Price your worst realistic hour, not your average one.</li>
+<li><strong>Ignoring the SLA you signed.</strong> Sales teams sign uptime promises the infrastructure cannot meet. Find out before a customer does.</li>
+<li><strong>Buying reliability to feel safe.</strong> Spending more than the expected cost of downtime is insurance you cannot afford. Spend to the number.</li>
+<li><strong>Never recalculating.</strong> The number changes every time you sign a large customer or change pricing. Revisit it each quarter.</li>
+</ul>
+<h2>What to do this week</h2>
+<p>Pull your contracts and list every uptime commitment. List your ten largest customers and mark which ones would be seriously upset by a two-hour outage at their busiest time. Work out the four parts above. You will end up with a dollar figure per hour, and every reliability proposal after that can be judged against it.</p>
+<p>If you want someone to pressure-test the number and the reliability plan behind it, that is a regular part of a <a href="/teardown">technical teardown</a>. Or <a href="/book-a-call">book a call</a> and we can work through it together.</p>
+<h2>FAQ</h2>
+<h3>How much does an hour of downtime cost a startup?</h3>
+<p>It depends almost entirely on your business model and contracts. A subscription product with no SLA may lose very little directly; a transaction business or one with enterprise SLAs can lose a lot. Calculate your own number from lost revenue, churn risk, contract credits, and team time rather than using an industry average.</p>
+<h3>What uptime should an early-stage SaaS promise?</h3>
+<p>Promise what your setup can actually deliver, measured over a month, with credits you can afford. Many early companies are better off committing to 99.5 percent, which allows about three and a half hours a month, than to 99.9 percent, which allows about 43 minutes.</p>
+<h3>Should I put downtime cost in front of my board?</h3>
+<p>Yes, as a single annual expected-cost number with the reliability spend next to it. It turns a technical topic into a budget decision the board can follow.</p>
+<h3>Is it worth buying a status page?</h3>
+<p>A status page does not prevent downtime, but it can cut support load and churn risk during an incident because customers see that you know. For an early company, a simple one is usually enough; see <a href="/post-do-you-need-a-status-page-yet">do you need a status page yet</a>.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

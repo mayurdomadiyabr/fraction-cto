@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your free tier has a price. Work out what a free user costs — Fraction</title>
+  <meta name="description" content="What does a free user cost a SaaS startup? Five cost lines, a break-even check against conversion, and fixes that keep growth intact." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Your free tier has a price. Work out what a free user costs — Fraction" />
+  <meta property="og:description" content="What does a free user cost a SaaS startup? Five cost lines, a break-even check against conversion, and fixes that keep growth intact." />
+  <meta property="og:url" content="https://getfractioncto.com/post-free-tier-cost-to-serve" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-11-29T06:39:53.494Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Pricing the work" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your free tier has a price. Work out what a free user costs — Fraction" />
+  <meta name="twitter:description" content="What does a free user cost a SaaS startup? Five cost lines, a break-even check against conversion, and fixes that keep growth intact." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-free-tier-cost-to-serve" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your free tier has a price. Work out what a free user costs",
+  "description": "What does a free user cost a SaaS startup? Five cost lines, a break-even check against conversion, and fixes that keep growth intact.",
+  "datePublished": "2026-11-29T06:39:53.494Z",
+  "dateModified": "2026-11-29T06:39:53.494Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-free-tier-cost-to-serve"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Pricing the work",
+  "wordCount": 1302,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Your free tier has a price. Work out what a free user costs", "item": "https://getfractioncto.com/post-free-tier-cost-to-serve" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Pricing the work</span>
+      <h1>Your free tier has a price. Work out what a free user costs</h1>
+      <div class="post-meta"><span>Nov 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>A free plan is a pricing decision, and it has a price. The users on it pay nothing, but they still use servers, storage, email, support, and engineering time. Most early founders never add those up, so the free tier grows quietly until someone notices that the cloud bill is rising faster than revenue.</p>
+<p>The short answer: work out the marginal monthly cost of one active free user, multiply by how long free users stay, and compare that with how much revenue each free user brings in through conversion. If the second number is not comfortably bigger, change the free tier before it gets bigger.</p>
+<h2>What a free user actually costs</h2>
+<p>There are five places the money goes. Only the first one shows up clearly on a bill.</p>
+<h3>Infrastructure that scales with usage</h3>
+<p>Compute, database load, storage, bandwidth, and any per-call third-party API. For a simple CRUD app this can be pennies per user per month. For anything that stores files, processes media, sends messages, or calls an AI model, it can be dollars. The question to ask your engineers is not &quot;what is our cloud bill&quot; but &quot;what does the bill go up by when one more active free user shows up.&quot;</p>
+<h3>Per-user vendor fees</h3>
+<p>Email delivery, SMS, authentication, analytics, error tracking, and customer messaging tools often price by monthly active user or by event. These are easy to miss because they sit on different invoices. Add them up per active user.</p>
+<h3>Support</h3>
+<p>Free users ask questions. If they share a support queue with paying customers, they also slow down the answers paying customers get. Even a rough estimate helps: tickets per hundred free users per month, times the minutes per ticket, times what an hour of support costs you.</p>
+<h3>Abuse and fraud</h3>
+<p>Free tiers attract sign-up bots, spam, crypto miners, and people using your product to send things you do not want to be associated with. Fighting that costs engineering time and sometimes reputation, for example when your email domain gets flagged.</p>
+<h3>Engineering attention</h3>
+<p>Every limit, quota, upgrade prompt, and &quot;free plan only&quot; bug is engineering work that does not ship paid features. This one is hard to measure, but if your team spends a day a week on free-tier issues, that is 20 percent of an engineer.</p>
+<h2>The break-even check</h2>
+<p>Here is the arithmetic I use with founders. All numbers below are illustrative, not benchmarks.</p>
+<ol>
+<li><strong>Marginal cost per active free user per month.</strong> Say $0.60 for infrastructure and vendor fees, plus $0.25 for support. Call it $0.85.</li>
+<li><strong>How long a free user stays active.</strong> Say six months on average. That is about $5.10 per free user over their life.</li>
+<li><strong>Revenue each free user brings through conversion.</strong> If 3 percent of free users eventually pay, and a paying customer is worth $600 in gross profit over their life, each free user is worth about $18 in expected gross profit.</li>
+</ol>
+<p>In this example the free tier earns $18 for every $5 it costs, and it is a healthy acquisition channel. Now change one input. If the product calls an AI model on every action and the marginal cost is $4 a month, the same free user costs $24 and is worth $18. Every new free sign-up now loses money, and growth makes it worse.</p>
+<p>Published free-to-paid conversion figures vary widely between sources and product types, so do not borrow someone else&#39;s. Use your own conversion data, even if it is from three months of history. If you do not have the data yet, that is the first thing to fix.</p>
+<h2>Signs your free tier costs more than it earns</h2>
+<ul>
+<li>Cloud costs grow faster than paid revenue, month after month.</li>
+<li>A small share of free accounts uses most of your free-tier resources.</li>
+<li>Support time goes mostly to people who have never paid and probably never will.</li>
+<li>Your engineers have a list of &quot;free plan problems&quot; that never gets shorter.</li>
+<li>Investors ask about gross margin and the answer depends on whether you include free users. That question comes up in diligence; I cover it in <a href="/post-gross-margin-technical-question">your gross margin is a technical question</a>.</li>
+</ul>
+<h2>How to fix it without killing growth</h2>
+<p>You rarely need to delete the free plan. The fixes usually live in the limits.</p>
+<p><strong>Cap the expensive resource, not the useful feature.</strong> If storage or AI calls drive the cost, cap those and leave the core product usable. Users rarely resent a clear limit; they resent a product that feels broken.</p>
+<p><strong>Expire inactive accounts and their data.</strong> Accounts that have not logged in for months still cost storage and backups. A clear retention policy, announced in advance, is fair to users and to your bill.</p>
+<p><strong>Separate support.</strong> Give free users documentation and community help, and keep human support for paying customers. Say so plainly in the plan description.</p>
+<p><strong>Try a reverse trial.</strong> Some products do better giving new users the full paid product for a limited time and then dropping them to a smaller free plan. It shows them what they are giving up.</p>
+<p><strong>Rate-limit the endpoints that cost money.</strong> If a single free user can trigger hundreds of expensive calls, that is a reliability problem as well as a cost problem. The engineering side of this is covered in <a href="/post-api-rate-limiting-yet">do you need rate limiting yet</a>.</p>
+<h2>When to remove a free tier</h2>
+<p>Sometimes the right answer is to end it. PlanetScale, a database company, <a href="https://planetscale.com/blog/planetscale-forever">retired its free Hobby plan in April 2024</a> as part of a broader push toward profitability. If your free users rarely convert, cost real money each, and are not bringing you referrals or word of mouth, a time-limited trial may serve you better. If you do remove it, give generous notice, offer a clear export path, and grandfather anyone who has been an advocate.</p>
+<h2>What I would do this month</h2>
+<p>Ask an engineer to produce one number: marginal monthly cost per active free user, including vendor fees. Ask whoever handles support for the share of tickets from free accounts. Pull your conversion rate. Put the three into the break-even check above. It is a two-hour exercise and it usually settles a debate that has been running for months.</p>
+<p>If the numbers say your free tier is a problem and you want help choosing limits that do not damage the product, that is a good use of a <a href="/book-a-call">short call</a>. For a broader look at cost-to-serve and architecture before you raise, see the <a href="/teardown">technical teardown</a>.</p>
+<h2>FAQ</h2>
+<h3>How much should a free user cost per month?</h3>
+<p>There is no universal right number. What matters is the ratio: lifetime cost per free user should be well below the expected gross profit each free user brings through conversion. A free user costing $1 a month can be fine for a product with strong conversion and a disaster for one where nobody upgrades.</p>
+<h3>Is a free trial cheaper than a free plan?</h3>
+<p>Usually, because the cost stops when the trial ends. A free plan costs money for as long as the user stays. Trials suit products whose value shows quickly; free plans suit products that spread by word of mouth or team invites.</p>
+<h3>Should AI features be available on a free plan?</h3>
+<p>Only with a hard cap. AI calls are often the most expensive thing a user can do in your product, and the cost per call can change when your vendor changes prices. Give free users a small monthly allowance and make the limit visible.</p>
+<h3>How do I count engineering time spent on the free tier?</h3>
+<p>Tag issues that exist only because of free users for one quarter. The count is usually higher than anyone expects, and it is the number that persuades a team to simplify the plan.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
