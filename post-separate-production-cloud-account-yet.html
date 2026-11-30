@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prod and dev share one cloud account. Split it yet? — Fraction</title>
+  <meta name="description" content="When to split production into its own AWS account, what AWS recommends, a simple target structure, and how to make the move without an outage." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Prod and dev share one cloud account. Split it yet? — Fraction" />
+  <meta property="og:description" content="When to split production into its own AWS account, what AWS recommends, a simple target structure, and how to make the move without an outage." />
+  <meta property="og:url" content="https://getfractioncto.com/post-separate-production-cloud-account-yet" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-11-30T02:37:08.904Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Knowing when" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prod and dev share one cloud account. Split it yet? — Fraction" />
+  <meta name="twitter:description" content="When to split production into its own AWS account, what AWS recommends, a simple target structure, and how to make the move without an outage." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-separate-production-cloud-account-yet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Prod and dev share one cloud account. Split it yet?",
+  "description": "When to split production into its own AWS account, what AWS recommends, a simple target structure, and how to make the move without an outage.",
+  "datePublished": "2026-11-30T02:37:08.904Z",
+  "dateModified": "2026-11-30T02:37:08.904Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-separate-production-cloud-account-yet"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Knowing when",
+  "wordCount": 1238,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Prod and dev share one cloud account. Split it yet?", "item": "https://getfractioncto.com/post-separate-production-cloud-account-yet" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Knowing when</span>
+      <h1>Prod and dev share one cloud account. Split it yet?</h1>
+      <div class="post-meta"><span>Nov 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Your production database, your staging servers, the side project an engineer spun up last spring and the AI experiments from last month all live in one cloud account. Everyone with access can touch all of it. Nothing has gone wrong yet, which is exactly why nobody has prioritised fixing it.</p>
+<p>The short answer: split production into its own cloud account once you have paying customers whose data lives there, or more than two or three people with cloud access, whichever comes first. On AWS, the guidance is explicit that production and non-production workloads should live in separate accounts, and the tool for managing several accounts costs nothing. The work is a few days for a small setup, and it gets harder every month you wait.</p>
+<p>This post uses AWS terms because most of the startups we see run there. Google Cloud projects and Azure subscriptions follow the same logic.</p>
+<h2>Why one account becomes a problem</h2>
+<p>A single account is fine on day one. It becomes a problem gradually, through a handful of predictable failures.</p>
+<h3>Blast radius</h3>
+<p>A cloud account is the strongest isolation boundary you get by default. Inside one account, an over-broad permission, a leaked key or a mistaken script can reach everything. An engineer running a cleanup script meant for staging can delete a production resource with the same name pattern. With separate accounts, that script simply cannot see production.</p>
+<h3>Permissions you cannot reason about</h3>
+<p>When everything shares one account, permissions drift toward &quot;admin for everyone&quot;, because scoping access per resource is tedious. We see this constantly, and it is the same pattern as <a href="/post-shared-admin-logins">everyone logging in as admin</a>. Separate accounts let you give engineers broad freedom in development and narrow, audited access to production.</p>
+<h3>Costs you cannot attribute</h3>
+<p>Experiments, forgotten instances and test data pile up next to production. When the bill doubles, nobody can say quickly whether it was customers or a test cluster left running. Separate accounts make the bill readable without a tagging discipline that small teams rarely keep.</p>
+<h3>Diligence and enterprise questions</h3>
+<p>Investors and enterprise buyers ask how production is isolated and who can access customer data. &quot;Production is in a dedicated account, access is limited to three named people and logged&quot; is a much easier answer than &quot;we scope it with IAM policies, mostly&quot;.</p>
+<h2>What AWS actually recommends</h2>
+<p>AWS&#39;s <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices.html">best practices for a multi-account environment</a> and the Well-Architected guidance on <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_securely_operate_multi_accounts.html">separating workloads using accounts</a> both say to keep production separate from development and test in different accounts. The whitepaper on organising your AWS environment goes further, with organisational units for production, non-production, security and shared infrastructure.</p>
+<p>You do not need the full enterprise structure. You need the first split. AWS Organizations, which ties accounts together under one bill, has <a href="https://aws.amazon.com/organizations/getting-started/best-practices/">no charge to use</a>.</p>
+<h2>Signs it is time</h2>
+<ul>
+<li>Real customer data is in the account, and more than a couple of people can read it.</li>
+<li>You have had a near miss: something deleted or changed in the wrong environment.</li>
+<li>Engineers or contractors you do not fully trust yet need cloud access.</li>
+<li>An enterprise questionnaire or investor asks how production is isolated.</li>
+<li>The account still belongs to a founder&#39;s personal email or sits inside a reseller&#39;s organisation. Fix that first; see <a href="/post-founder-personal-accounts-company-assets">your product runs on a founder&#39;s personal accounts</a> and <a href="/post-cloud-account-in-reseller-organization">your AWS account sits inside someone else&#39;s organisation</a>.</li>
+</ul>
+<p>If none of those applies, you are probably pre-revenue with one or two engineers, and the split can wait. Put a date on it rather than leaving it open-ended.</p>
+<h2>A simple target structure</h2>
+<p>For a startup with up to roughly 20 engineers, this is usually enough:</p>
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th>What lives there</th>
+<th>Who has access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Management</td>
+<td>Billing and the organisation itself, nothing else</td>
+<td>Founders, the CTO</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Customer-facing workloads and data</td>
+<td>Two to four people, with logged access</td>
+</tr>
+<tr>
+<td>Non-production</td>
+<td>Staging, development, experiments</td>
+<td>All engineers</td>
+</tr>
+<tr>
+<td>Security or logs (optional)</td>
+<td>Audit logs copied from other accounts</td>
+<td>The CTO or security owner</td>
+</tr>
+</tbody></table>
+<p>Keep the management account empty of workloads. It controls the others, so it should be the hardest one to get into.</p>
+<h2>How to make the split without an outage</h2>
+<p>Moving production is the risky part, so most teams move the other way: they leave production where it is and move everything else out.</p>
+<ol>
+<li><strong>Create an organisation</strong> from the existing account, which becomes the management account if it holds billing, or create a fresh management account and invite the current one in.</li>
+<li><strong>Create a new non-production account</strong> and rebuild staging there, ideally from infrastructure code. If staging cannot be rebuilt from code, you have learned something important. See <a href="/post-staging-environment-yet">do you need staging yet</a> for what a useful staging setup looks like.</li>
+<li><strong>Move experiments and side projects</strong> into non-production, or delete them.</li>
+<li><strong>Tighten access to the old account</strong>, which is now effectively production. Remove engineers who do not need it and turn on single sign-on so access is per person, not shared keys.</li>
+<li><strong>Move secrets</strong> so that production credentials are not readable from non-production; the options are in <a href="/post-secrets-manager-yet">do you need a vault yet</a>.</li>
+</ol>
+<p>If production itself sits in a messy, personal or shared account, a planned migration to a clean production account is sometimes worth it. That is a bigger job: plan it like any other migration, with a rollback.</p>
+<p>As a rule of thumb, the basic split takes two to five days of a competent engineer&#39;s time for a small stack already defined in code, and two to four weeks when nothing is. That is a planning range from what we have seen, not a guarantee.</p>
+<h2>Mistakes to avoid</h2>
+<ul>
+<li><strong>Over-engineering.</strong> A dozen accounts for a five-person team creates friction without reducing much risk. Start with two or three.</li>
+<li><strong>Copying production data into non-production.</strong> The split does little if staging holds a full copy of customer data. Use synthetic or masked data.</li>
+<li><strong>Leaving long-lived keys everywhere.</strong> Move people to single sign-on with short-lived credentials as part of the split.</li>
+<li><strong>Forgetting the root user.</strong> Each account has one. Secure it with strong multi-factor authentication and do not use it day to day.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does a second account double our cloud bill?</h3>
+<p>No. You pay for what runs in each account, and the organisation consolidates billing. Some shared services may be duplicated, but the cost is usually small.</p>
+<h3>Can we use separate VPCs or projects instead?</h3>
+<p>Separate networks help, but they do not isolate permissions the way separate accounts do. On Google Cloud, separate projects play the account role. On Azure, separate subscriptions do.</p>
+<h3>Do we need AWS Control Tower?</h3>
+<p>Not at first. It automates a larger multi-account setup and is useful later. For two or three accounts, Organizations alone is enough.</p>
+<h3>Who should own the management account?</h3>
+<p>The company, through a shared, controlled email address and the founders or CTO. Never an individual engineer&#39;s personal login.</p>
+<h2>What to do this week</h2>
+<p>List who has access to the account that holds production, and what else runs in it. If the list surprises you, schedule the split. If you want someone to look at the setup and tell you what to move first, a <a href="/teardown">technical teardown</a> covers cloud access and isolation, and you can <a href="/book-a-call">book a call</a> to discuss it.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

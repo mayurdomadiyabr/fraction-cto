@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Customers keep asking for an API. Do you need one yet? — Fraction</title>
+  <meta name="description" content="How to tell whether customers need a public API or a cheaper export, webhook or integration, and how to ship a small API without regret." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Customers keep asking for an API. Do you need one yet? — Fraction" />
+  <meta property="og:description" content="How to tell whether customers need a public API or a cheaper export, webhook or integration, and how to ship a small API without regret." />
+  <meta property="og:url" content="https://getfractioncto.com/post-public-api-yet" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-11-30T02:37:08.666Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Knowing when" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Customers keep asking for an API. Do you need one yet? — Fraction" />
+  <meta name="twitter:description" content="How to tell whether customers need a public API or a cheaper export, webhook or integration, and how to ship a small API without regret." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-public-api-yet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Customers keep asking for an API. Do you need one yet?",
+  "description": "How to tell whether customers need a public API or a cheaper export, webhook or integration, and how to ship a small API without regret.",
+  "datePublished": "2026-11-30T02:37:08.666Z",
+  "dateModified": "2026-11-30T02:37:08.666Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-public-api-yet"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Knowing when",
+  "wordCount": 1367,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Customers keep asking for an API. Do you need one yet?", "item": "https://getfractioncto.com/post-public-api-yet" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Knowing when</span>
+      <h1>Customers keep asking for an API. Do you need one yet?</h1>
+      <div class="post-meta"><span>Nov 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Three customers asked for &quot;an API&quot; this quarter, and your head of sales has started saying &quot;it is on the roadmap&quot; on every call. Your engineers are split. One wants to expose the internal endpoints with a key and be done in a week. The other says a real public API is a product in its own right and will take a quarter.</p>
+<p>The short answer: you need a public API when customers are trying to do a small number of specific things programmatically and losing deals or churning because they cannot. Before that, exports, webhooks and an integration platform usually cover the real need at a fraction of the cost. A public API is a long-term promise, so the moment you ship one you are committing to keep it stable for years.</p>
+<h2>What customers usually mean by &quot;an API&quot;</h2>
+<p>When a customer asks for an API, they almost never want a general-purpose interface to your whole product. They want one of four things:</p>
+<ol>
+<li><strong>Get their data out</strong> into a spreadsheet, warehouse or BI tool on a schedule.</li>
+<li><strong>Be told when something happens</strong>, such as a new order, a status change or a signed document.</li>
+<li><strong>Connect you to another tool</strong> they already use, like their CRM or helpdesk.</li>
+<li><strong>Automate a specific action</strong>, such as creating records in bulk from their own system.</li>
+</ol>
+<p>Ask which one. In our experience most requests are the first three, and each has a cheaper answer than a public API.</p>
+<h2>The cheaper answers, and when they run out</h2>
+<h3>Data out: exports first</h3>
+<p>A scheduled CSV export, or a nightly push to a storage bucket, handles a surprising share of &quot;we need an API&quot; requests. Many customers really want their data in their warehouse. If you have already thought about <a href="/post-customer-data-export-build-before-asked">building a full customer data export</a>, you are halfway there.</p>
+<p>This runs out when customers need data more often than daily, or need to filter it in ways your export does not support.</p>
+<h3>Being told: webhooks</h3>
+<p>Webhooks push events to a URL the customer controls. They are a narrower commitment than a full API because you only promise the shape of the events you send. The trade-offs of building delivery yourself are covered in <a href="/post-build-webhooks-or-buy">build outbound webhooks yourself, or buy delivery</a>.</p>
+<p>This runs out when customers need to act on the event by calling back into your product.</p>
+<h3>Connecting tools: an integration platform</h3>
+<p>A Zapier or Make integration lets non-technical customers connect you to thousands of tools. It often needs a small API underneath, but a private, narrow one you control. See <a href="/post-zapier-or-native-integrations">Zapier first, or build native integrations</a>.</p>
+<p>This runs out when the integration is core to how your largest customers use you and they need reliability and depth the platform cannot give.</p>
+<h2>Signs you need a real public API now</h2>
+<ul>
+<li><strong>Deals are being lost on it.</strong> Not mentioned, lost. Ask sales for the names and the revenue. Two lost enterprise deals is a signal; ten mentions in demos is not.</li>
+<li><strong>Customers are scraping you.</strong> If people are automating your UI with browser scripts, they have a real need and you have a fragile, unsupported integration you will break without knowing.</li>
+<li><strong>Partners want to build on you.</strong> A partner or marketplace listing that requires an API is a distribution channel, not just a feature.</li>
+<li><strong>Your largest customers have engineering teams</strong> who want to embed your product into their workflows.</li>
+</ul>
+<p>If none of those is true, the API can wait a quarter while you do exports and webhooks well.</p>
+<h2>What shipping a public API actually commits you to</h2>
+<p>The engineer who says &quot;a week&quot; is right about the first version and wrong about the cost. The real cost is everything after.</p>
+<h3>Stability</h3>
+<p>Once customers build on an endpoint, changing its behaviour breaks their systems, not yours. You need a versioning approach from day one. You will see how serious large vendors are about this whenever one of them retires an old API version with months of notice, as in <a href="/post-launchdarkly-api-versions-retire">LaunchDarkly retiring its old API versions</a>. You will be on the other side of that notice.</p>
+<h3>Authentication and limits</h3>
+<p>Keys per customer, scopes so a key cannot do everything, rotation, and rate limits so one customer&#39;s script cannot take you down. The rate limiting work is the same as in <a href="/post-api-rate-limiting-yet">do you need rate limiting yet</a>, but now it is customer-facing and has to be documented.</p>
+<h3>Documentation and support</h3>
+<p>An undocumented API is a support queue. Every endpoint needs a reference, examples and error codes that mean something. Someone has to answer developer questions, and those questions are slower to answer than normal support.</p>
+<h3>Design choices you cannot easily reverse</h3>
+<p>Naming, pagination, error formats and how you expose IDs are hard to change later. The REST or GraphQL decision matters less than being consistent; see <a href="/post-rest-or-graphql-first-api">REST or GraphQL for your first API</a>.</p>
+<p>As a rule of thumb, budget the first version at two to four weeks of senior engineering for a small, well-scoped API, then roughly 10 to 20 percent of one engineer&#39;s time ongoing for support, docs and evolution. That is a planning range, not a quote, and it grows with the surface area.</p>
+<h2>How to ship a small one without regret</h2>
+<p>If you decide you need it, keep the first version narrow.</p>
+<ol>
+<li><strong>Pick the three to five endpoints</strong> that cover the lost deals. Not the whole product.</li>
+<li><strong>Version from day one</strong>, in the URL or a header. It costs nothing now and saves a painful migration later.</li>
+<li><strong>Use the API yourself.</strong> If your own integrations or front end use the same endpoints, you will find the problems before customers do.</li>
+<li><strong>Label it.</strong> Call it beta, publish what you will and will not change, and give a notice period for breaking changes. Customers accept limits they were told about.</li>
+<li><strong>Log usage per key</strong> so you know which endpoints matter and who will be affected by any change.</li>
+</ol>
+<h2>A worked example</h2>
+<p>This is an illustrative composite. A seed-stage B2B scheduling product had seven customers asking for an API. On inspection, four wanted bookings in their data warehouse, two wanted to know when a booking was cancelled, and one wanted to create bookings from its own system.</p>
+<p>The team shipped a nightly export and two webhooks in about a week and a half. Six of the seven were satisfied. The seventh was the largest account, so they built a single versioned endpoint for creating bookings, documented it, and labelled it beta. Total effort was under a month, and they avoided committing to a full API they would have had to support for years.</p>
+<h2>FAQ</h2>
+<h3>Can we just expose our internal API with a key?</h3>
+<p>You can, but every internal change then becomes a potential breaking change for customers. If you do it, put a thin, versioned layer in front so internal endpoints can change freely.</p>
+<h3>Should the public API be free?</h3>
+<p>Usually yes at first, included in higher plans. Charging separately makes sense once usage is heavy or the API is the product. Rate limits per plan are the simplest lever.</p>
+<h3>REST or GraphQL for a public API?</h3>
+<p>REST is easier for most customers to use and cache. GraphQL suits customers with complex read patterns. Pick one and be consistent; the bigger risk is an inconsistent design.</p>
+<h3>How much notice should we give before breaking changes?</h3>
+<p>There is no standard, but many vendors give several months. Pick a number, publish it, and stick to it. Trust is the asset you are protecting.</p>
+<h2>What to do this week</h2>
+<p>Ask sales for every API request this year, with the customer, the revenue and what they actually wanted to do. Sort them into data out, being told, connecting tools and automating actions. That list tells you whether you need an export, a webhook, an integration or an API.</p>
+<p>If the list says API and you want a second opinion on scope before your team commits, a <a href="/teardown">technical teardown</a> is a good way to get it, and you can <a href="/book-a-call">book a call</a> to walk through the request list together.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your database is maxed out. Do you need a read replica yet? — Fraction</title>
+  <meta name="description" content="When a database read replica is the right fix, what to check first, the replication-lag work nobody budgets for, and a worked example." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Your database is maxed out. Do you need a read replica yet? — Fraction" />
+  <meta property="og:description" content="When a database read replica is the right fix, what to check first, the replication-lag work nobody budgets for, and a worked example." />
+  <meta property="og:url" content="https://getfractioncto.com/post-database-read-replica-yet" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-11-30T02:37:09.149Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Knowing when" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your database is maxed out. Do you need a read replica yet? — Fraction" />
+  <meta name="twitter:description" content="When a database read replica is the right fix, what to check first, the replication-lag work nobody budgets for, and a worked example." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-database-read-replica-yet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your database is maxed out. Do you need a read replica yet?",
+  "description": "When a database read replica is the right fix, what to check first, the replication-lag work nobody budgets for, and a worked example.",
+  "datePublished": "2026-11-30T02:37:09.149Z",
+  "dateModified": "2026-11-30T02:37:09.149Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-database-read-replica-yet"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Knowing when",
+  "wordCount": 1168,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Your database is maxed out. Do you need a read replica yet?", "item": "https://getfractioncto.com/post-database-read-replica-yet" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Knowing when</span>
+      <h1>Your database is maxed out. Do you need a read replica yet?</h1>
+      <div class="post-meta"><span>Nov 2026</span><span class="sep"></span><span>5 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Your database CPU sits at 80 percent every afternoon, the dashboard customers use most has started timing out, and someone has proposed adding a read replica. It sounds like a clean fix: send the reads somewhere else, and the main database breathes again.</p>
+<p>The short answer: you need a read replica when the primary database is genuinely saturated by read traffic that you have already made efficient, or when heavy reporting queries are slowing down the product for everyone else. If the load comes from a handful of slow, unindexed queries, a replica just gives you two databases running the same bad queries. Fix the queries first, then add a replica for the reads that remain.</p>
+<h2>What a read replica is, and what it is not</h2>
+<p>A read replica is a second copy of your database that receives changes from the primary and serves read-only queries. On managed services such as Amazon RDS, replication to a read replica is <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html">asynchronous</a>: the primary commits a change and the replica catches up shortly after.</p>
+<p>That one word, asynchronous, is the source of most of the trouble. A replica can be behind. Usually by milliseconds, sometimes by seconds, occasionally by much more under heavy write load. A user who saves something and immediately reloads a page served from the replica can see the old value.</p>
+<p>A replica is not:</p>
+<ul>
+<li><strong>A backup.</strong> If someone deletes a table, the deletion replicates. You still need real backups.</li>
+<li><strong>A write scaler.</strong> All writes still go to the primary.</li>
+<li><strong>A fix for slow queries.</strong> A query that takes eight seconds on the primary takes about eight seconds on the replica.</li>
+<li><strong>Free.</strong> It is another database instance running all the time, and you pay for it.</li>
+</ul>
+<h2>Check these first</h2>
+<p>Most of the &quot;we need a replica&quot; conversations we have joined ended with something cheaper.</p>
+<h3>Find the expensive queries</h3>
+<p>Turn on your database&#39;s query statistics (for Postgres, <code>pg_stat_statements</code>) and look at the top queries by total time. It is common for three to five queries to account for most of the load. A missing index or an N+1 pattern in the ORM can be fixed in a day. This is the same reasoning as in <a href="/post-your-app-is-slow-add-a-cache-or-fix-the-query">add a cache, or fix the query</a>.</p>
+<h3>Look at connections, not just CPU</h3>
+<p>Sometimes the database is not busy, it is crowded. Hundreds of idle connections from app servers and background workers can exhaust memory. A connection pooler often fixes this without any new database.</p>
+<h3>Cache what does not change</h3>
+<p>Data that is read constantly and changes rarely, such as settings, plan details and reference lists, belongs in a cache or in application memory, not in a query on every request.</p>
+<h3>Right-size the primary</h3>
+<p>Moving up one instance size is a few minutes of work on most managed databases and is sometimes cheaper than running a second instance plus the engineering to route traffic to it. It does not scale forever, but it buys time cheaply.</p>
+<h2>Signs a replica is the right call</h2>
+<ul>
+<li><strong>Queries are already efficient</strong> and read volume is still pushing the primary hard.</li>
+<li><strong>Reporting and analytics queries</strong> run against production and slow the product down. Moving them to a replica is the single most common good reason we see.</li>
+<li><strong>Internal tools and exports</strong> scan large tables during business hours.</li>
+<li><strong>Read traffic is much larger than write traffic</strong>, and most of it can tolerate slightly stale data.</li>
+</ul>
+<p>If your reporting needs keep growing, a replica is often a stepping stone. Eventually the heavy analysis belongs in a separate store; see <a href="/post-do-you-need-a-data-warehouse-yet">do you need a data warehouse yet</a>.</p>
+<h2>The work nobody budgets for</h2>
+<p>Adding the replica takes a few minutes in a cloud console. Using it well takes engineering time.</p>
+<h3>Routing reads</h3>
+<p>Your application has to decide which queries go to the replica. The safest first step is to route only a few clearly safe workloads, such as the reporting dashboard or a nightly export, rather than all reads. Many ORMs and frameworks support a read connection, but blanket routing is where stale-data bugs come from.</p>
+<h3>Read-your-own-writes</h3>
+<p>After a user changes something, their next few reads should go to the primary, or the page should show what they just saved. Without this, users see their changes vanish and file bug reports.</p>
+<h3>Monitoring lag</h3>
+<p>Replication lag needs an alert. On RDS it is exposed as the <code>ReplicaLag</code> metric in CloudWatch, as described in the <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html">read replica monitoring docs</a>. Decide what lag is acceptable for each workload and what happens when it is exceeded, for example falling back to the primary.</p>
+<p>As a rule of thumb, routing one or two isolated workloads to a replica is a few days of work. Routing general application reads safely, with read-your-own-writes handled, is more like two to three weeks for a typical early-stage codebase. Those are planning ranges from what we have seen, not a quote.</p>
+<h2>A worked example</h2>
+<p>This is an illustrative composite. A Series A B2B analytics product had its database at 85 percent CPU every afternoon. The team wanted a replica. Query statistics showed that two dashboard queries without indexes accounted for over half the load, and a customer-facing CSV export scanned a large table on every request.</p>
+<p>They added two indexes and moved the export to a background job in three days. Afternoon CPU dropped to around 45 percent. Three months later, as larger customers ran heavier reports, they added a replica and routed only the reporting dashboard to it. The general application never touched the replica, which meant no stale-data bugs.</p>
+<h2>FAQ</h2>
+<h3>Is a replica the same as high availability?</h3>
+<p>No. A standby for failover, such as a Multi-AZ deployment on RDS, exists to take over if the primary fails. A read replica exists to serve reads. Some setups can do both, but plan them as different jobs.</p>
+<h3>Can a replica be promoted if the primary fails?</h3>
+<p>On most managed services, yes, but promotion is usually a manual or scripted step and any changes not yet replicated can be lost. Treat it as a recovery option, not your disaster plan.</p>
+<h3>Will a replica help with slow writes?</h3>
+<p>No. Writes still go to the primary. Slow writes usually come from locking, large transactions or heavy indexing.</p>
+<h3>Do we need a replica in another region?</h3>
+<p>Only if you have a specific latency or recovery requirement. Most early companies do not; see <a href="/post-do-you-need-multi-region-yet">do you need multi-region yet</a>.</p>
+<h2>What to do this week</h2>
+<p>Pull your top ten queries by total time and look at whether they are reporting, product or background work. If a few queries dominate, fix them first. If reporting dominates, a replica for reporting alone is a reasonable next step.</p>
+<p>If you want a second pair of eyes on whether your database problem is queries, connections or genuine scale, a <a href="/teardown">technical teardown</a> includes it, and you can <a href="/book-a-call">book a call</a> to talk through what you are seeing.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
