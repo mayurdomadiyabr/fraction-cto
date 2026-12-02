@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Customers want live co-editing. Build the sync or buy it? — Fraction</title>
+  <meta name="description" content="Customers ask for Google Docs-style editing. Presence, locking, CRDT libraries or a hosted service: how to pick the level you actually need." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Customers want live co-editing. Build the sync or buy it? — Fraction" />
+  <meta property="og:description" content="Customers ask for Google Docs-style editing. Presence, locking, CRDT libraries or a hosted service: how to pick the level you actually need." />
+  <meta property="og:url" content="https://getfractioncto.com/post-live-co-editing-build-or-buy" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-02T03:00:58.465Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Decisions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Customers want live co-editing. Build the sync or buy it? — Fraction" />
+  <meta name="twitter:description" content="Customers ask for Google Docs-style editing. Presence, locking, CRDT libraries or a hosted service: how to pick the level you actually need." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-live-co-editing-build-or-buy" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Customers want live co-editing. Build the sync or buy it?",
+  "description": "Customers ask for Google Docs-style editing. Presence, locking, CRDT libraries or a hosted service: how to pick the level you actually need.",
+  "datePublished": "2026-12-02T03:00:58.465Z",
+  "dateModified": "2026-12-02T03:00:58.465Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-live-co-editing-build-or-buy"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Decisions",
+  "wordCount": 1209,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Customers want live co-editing. Build the sync or buy it?", "item": "https://getfractioncto.com/post-live-co-editing-build-or-buy" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Decisions</span>
+      <h1>Customers want live co-editing. Build the sync or buy it?</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>5 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>A big prospect asks whether two of their people can edit the same document, board or form at the same time. Your engineer says it is &quot;just websockets&quot;. It is not. Sending changes in real time is the easy half. Deciding what the document looks like when two people change the same thing at once is the hard half, and it is where these projects run long.</p>
+<p>The short answer: if live co-editing is a feature customers ask for but not the reason they buy, start with presence and locking, or use a sync library or service. Build a custom sync engine only when collaboration is the product and you have an engineer who has done it before.</p>
+<h2>What customers usually mean</h2>
+<p>&quot;Real-time collaboration&quot; covers very different features. Pin down which one is on the table before anyone estimates it.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What users see</th>
+<th>Difficulty</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Presence</td>
+<td>Avatars of who else is viewing, maybe live cursors</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Locking</td>
+<td>&quot;Priya is editing this section&quot;, others wait</td>
+<td>Low to medium</td>
+</tr>
+<tr>
+<td>Live updates</td>
+<td>Changes appear without refresh, last save wins</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>True co-editing</td>
+<td>Two people type in the same paragraph and both edits survive</td>
+<td>High</td>
+</tr>
+</tbody></table>
+<p>In our experience, a lot of requests that start as &quot;Google Docs-style editing&quot; are satisfied by presence plus locking. People mostly want to avoid overwriting each other and to see that a colleague is there. Ask the prospect what went wrong the last time two people worked on the same record. The answer tells you which level they need.</p>
+<h2>Why true co-editing is hard</h2>
+<p>When two people change the same thing at the same moment, each of their screens briefly holds a different version. The system has to merge those versions so that everyone ends up with the same result, and the result makes sense to a human.</p>
+<p>There are two families of solutions.</p>
+<h3>Operational transformation</h3>
+<p>Each edit is sent as an operation, and the server transforms incoming operations against ones that arrived first. This is the approach Google Docs is known for. It works, but every new kind of edit has to be reconciled against every other kind. Figma wrote that adding operations under this approach increases complexity quadratically, which is one reason they chose a different path, explained in their post on <a href="https://www.figma.com/blog/realtime-editing-of-ordered-sequences/">realtime editing of ordered sequences</a>.</p>
+<h3>CRDTs</h3>
+<p>Conflict-free replicated data types are data structures designed so that edits can be applied in any order and still converge. Open-source libraries such as Yjs and Automerge package this up. Figma has described its own system as inspired by CRDTs rather than a pure one, with the server deciding the order of events, in <a href="https://www.figma.com/blog/how-figmas-multiplayer-technology-works/">how Figma&#39;s multiplayer technology works</a>.</p>
+<p>Either way, the merge logic is only part of the work. You also need offline edits that sync later, undo that does not undo someone else&#39;s change, permissions checked on every change, saving history, and a way to recover a document that got into a bad state. That last one is where weekends go.</p>
+<h2>The options, cheapest first</h2>
+<h3>Presence and locking on your existing stack</h3>
+<p>Show who is viewing. Lock a record or section while someone edits it. Release the lock on save or after a timeout. A competent engineer can usually ship this in days to a couple of weeks, as a rule of thumb, using a simple real-time channel. We covered when that channel is worth adding in <a href="/post-do-you-need-websockets-yet">do you need websockets yet</a>.</p>
+<h3>A sync library you host</h3>
+<p>Use an open-source CRDT library with a small server you run. You get correct merging without inventing it. You still own hosting, persistence, scaling the connection servers and permissions. This suits teams with real backend depth and a document-shaped product, such as a text editor, whiteboard or design tool.</p>
+<h3>A hosted collaboration service</h3>
+<p>Several vendors sell presence, storage and conflict-free sync as a service with client SDKs. You pay monthly, often by active users or connections, and ship faster. The trade-off is that your document state lives partly in their system, so check how you export it and what happens to your data if you leave.</p>
+<h3>A custom sync engine</h3>
+<p>Linear, Figma and Notion built their own because collaboration and speed are their product. That is the bar. If your company would not exist without multiplayer editing, and you can hire someone who has built one, this can be right. Otherwise it is an expensive way to learn what the libraries already know.</p>
+<h2>How to decide</h2>
+<ol>
+<li><strong>Name the level.</strong> Presence, locking, live updates, or true co-editing. Get the prospect to agree in writing.</li>
+<li><strong>Check whether it is the product.</strong> If customers buy you for something else, buy or borrow the sync.</li>
+<li><strong>Check the data shape.</strong> Free text and canvases suit CRDT libraries. Structured records with business rules, such as an order or an invoice, often suit locking better, because a merged result can be valid data and still break a rule.</li>
+<li><strong>Price the exit.</strong> Whatever you pick, keep the source of truth in your own database or export it there regularly.</li>
+</ol>
+<h3>A worked example</h3>
+<p>This is an illustrative composite of a pattern we see.</p>
+<p>A Series A workflow startup lost a deal because two users at the prospect overwrote each other&#39;s edits on the same form. The engineering lead proposed a six-week project to add Google Docs-style co-editing.</p>
+<p>We asked what actually happened. Two people had opened the same record, and the second save silently replaced the first. The fix was presence avatars, a section lock, and a warning when the record had changed since you opened it. It shipped in under two weeks. The next three enterprise demos did not raise collaboration at all. The six-week project went back to the roadmap with a trigger: build true co-editing when a paying customer needs simultaneous typing in the same field, not before.</p>
+<p>That is the general rule. Solve the lost-edit problem first. Build the hard version when the market proves it wants it.</p>
+<p>If you are weighing a collaboration build and the estimates do not agree, a <a href="/teardown">technical teardown</a> is a good place to settle it. You can also <a href="/book-a-call">book a call</a> and bring the prospect&#39;s actual request.</p>
+<h2>FAQ</h2>
+<h3>Is real-time collaboration just websockets?</h3>
+<p>No. Websockets move changes quickly. The hard part is merging simultaneous edits so everyone sees the same correct result, plus undo, offline edits and permissions.</p>
+<h3>What is a CRDT in plain terms?</h3>
+<p>A data structure designed so that edits from different people can be applied in any order and still end up the same. Libraries like Yjs and Automerge provide them so you do not build the merge logic yourself.</p>
+<h3>Should structured business records use co-editing?</h3>
+<p>Often not. For records like orders or invoices, locking or a &quot;this record changed&quot; warning is safer, because an automatically merged record can break a business rule.</p>
+<h3>When is building our own sync engine justified?</h3>
+<p>When collaboration is the core of the product, latency is a selling point, and you have an engineer who has built one before. Most startups are better served by a library or service.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

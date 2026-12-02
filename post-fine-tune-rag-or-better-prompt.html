@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fine-tune, RAG, or a better prompt? OpenAI just forced the choice — Fraction</title>
+  <meta name="description" content="OpenAI stops new self-serve fine-tuning jobs on Dec 15, 2026. When to fix the prompt, add RAG, or fine-tune, and what to keep if you already did." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Fine-tune, RAG, or a better prompt? OpenAI just forced the choice — Fraction" />
+  <meta property="og:description" content="OpenAI stops new self-serve fine-tuning jobs on Dec 15, 2026. When to fix the prompt, add RAG, or fine-tune, and what to keep if you already did." />
+  <meta property="og:url" content="https://getfractioncto.com/post-fine-tune-rag-or-better-prompt" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-02T03:00:57.944Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Decisions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fine-tune, RAG, or a better prompt? OpenAI just forced the choice — Fraction" />
+  <meta name="twitter:description" content="OpenAI stops new self-serve fine-tuning jobs on Dec 15, 2026. When to fix the prompt, add RAG, or fine-tune, and what to keep if you already did." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-fine-tune-rag-or-better-prompt" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fine-tune, RAG, or a better prompt? OpenAI just forced the choice",
+  "description": "OpenAI stops new self-serve fine-tuning jobs on Dec 15, 2026. When to fix the prompt, add RAG, or fine-tune, and what to keep if you already did.",
+  "datePublished": "2026-12-02T03:00:57.944Z",
+  "dateModified": "2026-12-02T03:00:57.944Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-fine-tune-rag-or-better-prompt"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Decisions",
+  "wordCount": 1419,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Fine-tune, RAG, or a better prompt? OpenAI just forced the choice", "item": "https://getfractioncto.com/post-fine-tune-rag-or-better-prompt" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Decisions</span>
+      <h1>Fine-tune, RAG, or a better prompt? OpenAI just forced the choice</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>If your team was planning to fine-tune a model &quot;next quarter&quot;, the plan just got a deadline. OpenAI&#39;s <a href="https://developers.openai.com/api/docs/deprecations">deprecations page</a> says that from December 15, 2026, no organization can create new self-serve fine-tuning jobs. It had first said January 6, 2027, then moved the date up. Models you already fine-tuned keep serving until OpenAI retires the base model underneath them.</p>
+<p>The short answer for most founders: you probably did not need fine-tuning. Work the problem in this order. Fix the prompt and add examples first. Add retrieval (RAG) when the model is missing facts. Reach for fine-tuning only when you have a measured gap that the first two cannot close, a few hundred clean examples, and a way to keep the result running when the vendor moves.</p>
+<h2>Why this decision keeps getting made backwards</h2>
+<p>In the room, fine-tuning usually comes up for the wrong reason. A founder sees the AI feature give a wrong or off-brand answer, and someone on the team says &quot;we should train it on our data&quot;. It sounds like ownership. It sounds like a moat. It is often the most expensive way to fix a problem that a better prompt fixes in an afternoon.</p>
+<p>The three tools solve different problems, and mixing them up is where the money goes.</p>
+<ul>
+<li><strong>Prompting</strong> changes what you ask. It is instant, free to change, and versioned in your code.</li>
+<li><strong>Retrieval</strong> changes what the model knows at the moment it answers. You look up the relevant documents and put them in the prompt.</li>
+<li><strong>Fine-tuning</strong> changes how the model behaves by default: its format, tone, and habits on a narrow task.</li>
+</ul>
+<p>Microsoft&#39;s own guidance on <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/fine-tuning-considerations">when to fine-tune</a> says the same thing in vendor language: build a baseline with prompting and RAG first, and start with RAG if you need to add knowledge. Fine-tuning does not reliably teach a model new facts. It teaches it patterns.</p>
+<h2>The order to work in</h2>
+<h3>Step 1: a better prompt, with examples</h3>
+<p>Before anything else, write down ten to twenty real inputs where the feature fails, and what a good answer looks like for each. That list is the start of an eval set, which we cover in <a href="/post-ai-feature-evals">how to test an AI feature</a>.</p>
+<p>Then fix the prompt against that list. The fixes that work most often are boring:</p>
+<ul>
+<li>State the output format exactly, with one complete example.</li>
+<li>Add three to five worked examples of hard cases inside the prompt.</li>
+<li>Tell the model what to do when it does not know, instead of hoping it will say so.</li>
+<li>Split one giant prompt into two smaller steps when it is doing two jobs.</li>
+</ul>
+<p>Rule of thumb from engagements: a team that has never run a structured prompt pass gets most of its &quot;we need fine-tuning&quot; complaints closed in one to three days of this work. If you have not done it, you are not ready to judge fine-tuning.</p>
+<h3>Step 2: retrieval, when the problem is missing facts</h3>
+<p>If the model gives fluent answers that are wrong about your product, your pricing, or your customer&#39;s account, that is a knowledge problem. Fine-tuning will not fix it well, and it will go stale the day your docs change.</p>
+<p>Retrieval fixes it. You store your documents, look up the few passages that match the question, and pass them in with the prompt. It updates the moment you update a document, and you can show the user where an answer came from. For most early teams Postgres with a vector extension is enough to start, which we argued in <a href="/post-do-you-need-a-vector-database-yet">do you need a vector database yet</a>.</p>
+<h3>Step 3: fine-tuning, when the gap is behaviour and you can prove it</h3>
+<p>Fine-tuning earns its place in a small set of cases:</p>
+<ul>
+<li>A narrow, high-volume task where a smaller fine-tuned model can match a larger general one, and the per-call saving is real at your volume.</li>
+<li>A strict output style or structure that the model keeps drifting from even with good examples.</li>
+<li>Instructions so long that they crowd the prompt and slow every call.</li>
+</ul>
+<p>Notice what all three have in common. You can only know you are in one of them if you already have an eval set and numbers from steps 1 and 2. &quot;It feels off-brand&quot; is not a measured gap.</p>
+<h2>What the OpenAI change means if you already fine-tuned</h2>
+<p>If you have a fine-tuned OpenAI model in production, nothing breaks on December 15. You can keep calling it. What ends is your ability to create a new self-serve training job. That has three practical effects.</p>
+<h3>You cannot retrain</h3>
+<p>If your fine-tuned model was meant to be refreshed every quarter with new examples, that loop stops. Each refresh after the cutoff has to happen somewhere else.</p>
+<h3>The base model still has a retirement date</h3>
+<p>Fine-tuned models follow the shutdown schedule of the base model they were built on, per the same OpenAI page. When that base model is retired, your fine-tune goes with it. We wrote about planning for that in <a href="/post-ai-model-deprecation-risk">when your AI model gets deprecated</a>.</p>
+<h3>Your training data is the asset, not the model</h3>
+<p>Make sure you hold a clean copy of the training file, the eval set, and the exact prompt format the model expects. Those move to another provider or an open-weight model. The trained weights on OpenAI do not.</p>
+<p>If you need to train before the cutoff, check first whether your organization still qualifies. The page says organizations that never ran a fine-tuning job lost access on May 7, 2026, and those with no fine-tuned inference in the previous 60 days lost it on July 2. A last-minute job is worth it only if you already have the data and the evals ready. Do not rush a fine-tune to beat a deadline when you have never proven you need one.</p>
+<h2>A worked example</h2>
+<p>This is an illustrative composite of a pattern we see, not one client.</p>
+<p>A seed-stage B2B startup had an AI feature that drafted replies to support tickets. The founders wanted to fine-tune on two years of past tickets so the drafts &quot;sound like us&quot;.</p>
+<p>We pulled 40 tickets where drafts had been rejected and sorted the failures:</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Share of the 40</th>
+<th>Real cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wrong facts about plans or limits</td>
+<td>about half</td>
+<td>Model did not know current pricing</td>
+<td>Retrieval over the help center</td>
+</tr>
+<tr>
+<td>Too long, wrong tone</td>
+<td>about a third</td>
+<td>Prompt never said how long or how formal</td>
+<td>Prompt with three example replies</td>
+</tr>
+<tr>
+<td>Invented a feature</td>
+<td>a handful</td>
+<td>No &quot;say you are not sure&quot; instruction</td>
+<td>One line in the prompt</td>
+</tr>
+</tbody></table>
+<p>Not one failure needed fine-tuning. Two weeks of prompt and retrieval work moved the acceptance rate on that same set of 40 from under half to most of them. The fine-tune would have trained the model on two years of replies that quoted old prices.</p>
+<h2>How to decide this week</h2>
+<ol>
+<li>Write the eval set: 20 to 50 real cases with good answers.</li>
+<li>Run a focused prompt pass and score it.</li>
+<li>If failures are about facts, add retrieval and score again.</li>
+<li>Only if a clear behaviour gap remains, price fine-tuning against what it saves, including where you will train it next year.</li>
+</ol>
+<p>If your team is pushing fine-tuning and you cannot tell whether it is the right call, that is the kind of decision we pressure-test in a <a href="/teardown">technical teardown</a>. You can also <a href="/book-a-call">book a call</a> and walk through your eval numbers with us.</p>
+<h2>FAQ</h2>
+<h3>Does fine-tuning teach the model our company&#39;s knowledge?</h3>
+<p>Not reliably. Fine-tuning mostly shapes format, tone and habits. For facts that change, such as pricing, docs or account data, retrieval works better and stays current.</p>
+<h3>Will our existing fine-tuned OpenAI model stop working on December 15?</h3>
+<p>No. According to OpenAI&#39;s deprecations page, you can keep running inference on it until its underlying base model is retired. What stops is creating new self-serve training jobs.</p>
+<h3>Is fine-tuning ever worth it for an early-stage startup?</h3>
+<p>Sometimes, for a narrow high-volume task or a strict output style, once you have an eval set showing prompting and retrieval fall short. Without those numbers it is usually premature.</p>
+<h3>What should we keep if we move providers later?</h3>
+<p>Your training examples, your eval set and your prompt format. Those transfer. Vendor-hosted weights do not.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
