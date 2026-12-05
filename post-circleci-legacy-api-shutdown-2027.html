@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CircleCI legacy API shutdown: find your callers before January 1 — Fraction</title>
+  <meta name="description" content="CircleCI ends GraphQL Unstable on Jan 1, 2027 and removes v1/v1.1 trigger and rerun endpoints Feb 1. Find hidden callers and migrate." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="CircleCI legacy API shutdown: find your callers before January 1 — Fraction" />
+  <meta property="og:description" content="CircleCI ends GraphQL Unstable on Jan 1, 2027 and removes v1/v1.1 trigger and rerun endpoints Feb 1. Find hidden callers and migrate." />
+  <meta property="og:url" content="https://getfractioncto.com/post-circleci-legacy-api-shutdown-2027" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-05T03:08:29.426Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Vendors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CircleCI legacy API shutdown: find your callers before January 1 — Fraction" />
+  <meta name="twitter:description" content="CircleCI ends GraphQL Unstable on Jan 1, 2027 and removes v1/v1.1 trigger and rerun endpoints Feb 1. Find hidden callers and migrate." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-circleci-legacy-api-shutdown-2027" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CircleCI legacy API shutdown: find your callers before January 1",
+  "description": "CircleCI ends GraphQL Unstable on Jan 1, 2027 and removes v1/v1.1 trigger and rerun endpoints Feb 1. Find hidden callers and migrate.",
+  "datePublished": "2026-12-05T03:08:29.426Z",
+  "dateModified": "2026-12-05T03:08:29.426Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-circleci-legacy-api-shutdown-2027"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Vendors",
+  "wordCount": 1522,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "CircleCI legacy API shutdown: find your callers before January 1", "item": "https://getfractioncto.com/post-circleci-legacy-api-shutdown-2027" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Vendors</span>
+      <h1>CircleCI legacy API shutdown: find your callers before January 1</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>7 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>CircleCI is switching off two pieces of its legacy API in the next eight weeks. The GraphQL Unstable endpoint stops responding on January 1, 2027. Nine v1 and v1.1 endpoints that trigger, retry and SSH-rerun builds start returning HTTP 410 Gone on February 1, 2027. If any script, internal tool, Slack bot or agency-built deploy button calls those endpoints, it will fail on those dates.</p>
+<p>The fix is usually small: find the callers, swap them to the v2 or v3 API, and test. The risk is that nobody on your team knows those callers exist. That is the part this post is about.</p>
+<p>Both notices are on CircleCI&#39;s own changelog: the <a href="https://circleci.com/changelog/deprecation-of-graphql-unstable-api-january-1st-2027/">GraphQL Unstable deprecation</a> (published September 3, 2026) and the <a href="https://circleci.com/changelog/deprecation-of-v1-and-v1-1-trigger-and-rerun-apis-february-1-2027/">v1 and v1.1 trigger and rerun deprecation</a> (published October 7, 2026). Check them directly before you plan around the dates; vendors do move them.</p>
+<h2>What exactly is changing</h2>
+<h3>January 1, 2027: GraphQL Unstable goes away</h3>
+<p>The endpoint at <code>circleci.com/graphql-unstable</code> reaches end of life. CircleCI says it was never meant to be a stable production API. After January 1, requests to it fail. Customers on CircleCI Server (self-hosted) are not affected by this one. CircleCI points users to its V3 REST API, and says to upgrade the CircleCI CLI to V1 if you are still on V0. No brownout dates are listed, so there is no warning outage before the cut.</p>
+<h3>February 1, 2027: v1 and v1.1 trigger and rerun endpoints return 410</h3>
+<p>Nine specific POST endpoints are removed: the v1 and v1.1 calls that trigger a build for a project or branch, retry a build, and rerun a build with SSH. The date was extended from November 1, 2026, which CircleCI had sent by email earlier. This one applies to both cloud and Server. Other v1 and v1.1 endpoints, and the v2 and v3 APIs, are not affected.</p>
+<p>The replacements are pipeline-based. To trigger, use the v2 pipeline endpoints (or <code>POST /api/v3/runs</code> on cloud). To rerun, use the workflow rerun endpoints in v2 or v3, which let you choose which jobs to rerun and include an SSH option. Server customers must use v2, because v3 is cloud only. The addressing changes too: v1 used <code>username/repo</code>, v2 uses <code>provider/organization/project</code>, and v3 uses IDs. That means you cannot always do a find-and-replace on the URL; some callers need a lookup step.</p>
+<p>Since the October 7 notice, the affected endpoints return <code>Deprecation</code> and <code>Sunset</code> response headers. Almost nobody reads response headers from a deploy script, so do not count on that as your warning.</p>
+<h2>Why this hits startups harder than it should</h2>
+<p>For a large company this is a ticket in the platform team&#39;s backlog. For a 10-person startup it is often invisible, for three reasons I see constantly.</p>
+<p><strong>The caller was written by someone who left.</strong> The &quot;deploy to staging&quot; Slack command, the script that reruns flaky builds overnight, the release dashboard. Written by a contractor or an early engineer in 2021, running fine ever since, owned by nobody.</p>
+<p><strong>It was built by an agency.</strong> Agencies often wire CI to their own tooling. When the engagement ended, the integration stayed and the knowledge left. I covered that general pattern in <a href="/post-platform-closing-free-api">what to do when a platform closes its API</a>.</p>
+<p><strong>It runs from a place nobody checks.</strong> A cron job on an old server, a Zapier step, a GitHub Action in a repository nobody opens, a personal API token in someone&#39;s laptop script. The <a href="/post-ai-api-key-in-third-party-tool">AI API key in a third-party tool</a> problem is the same shape: credentials and calls scattered across tools with no inventory.</p>
+<p>The failure mode is not dramatic. On February 1 a deploy button silently stops working, someone deploys by hand, and a week later nobody remembers which steps the old script did. That is how a release process quietly loses its safety checks.</p>
+<h2>How to find your callers in an afternoon</h2>
+<p>This is the order I would work in. It assumes one engineer and read access to your code and accounts.</p>
+<ol>
+<li><strong>Search every repository.</strong> Grep for <code>graphql-unstable</code>, <code>/api/v1/project</code>, <code>/api/v1.1/project</code>, and <code>circleci.com/api</code>. Include archived repos, infrastructure repos, and any internal tools repo. Also search for the CircleCI CLI and check its version.</li>
+<li><strong>Search automation outside git.</strong> Zapier, Make or n8n flows, Slack app configurations, cron entries on any long-lived server, and serverless functions. Look for CircleCI URLs and tokens.</li>
+<li><strong>List the API tokens.</strong> In CircleCI, review personal and project API tokens. Each token that exists is evidence of a caller somewhere. Ask its owner what uses it. Tokens owned by people who have left are your top suspects, and a security issue on their own.</li>
+<li><strong>Check request logs if you have them.</strong> If calls go through a proxy or you log outbound requests, filter for the affected paths. If you can call the endpoints yourself, the <code>Deprecation</code> and <code>Sunset</code> headers confirm which ones are flagged.</li>
+<li><strong>Write the inventory down.</strong> Caller, location, endpoint, owner, replacement. Five lines in a doc is enough. The goal is that the next deprecation takes an hour, not a week.</li>
+</ol>
+<h2>Migrating without breaking releases</h2>
+<p>Once you have the list, the work is mostly mechanical, but a few points save pain.</p>
+<ul>
+<li><strong>Map, do not translate.</strong> v1 triggered a build; v2 and v3 trigger a pipeline. If your config uses pipeline parameters, the new call may need them. Rerun is now workflow-based, so a &quot;retry build 4512&quot; script needs to find the workflow ID first.</li>
+<li><strong>Test against a non-production project.</strong> Trigger and rerun calls have side effects. Point the new code at a test project before wiring it to production deploys.</li>
+<li><strong>Pick v2 or v3 deliberately.</strong> Cloud customers are advised to start with v3, and v2 remains supported. If you run CircleCI Server, v2 is the only option for the trigger replacement. If you have both, standardise on v2 for now so you maintain one code path.</li>
+<li><strong>Replace personal tokens while you are there.</strong> Moving a script to a new endpoint is the right moment to move it from a former engineer&#39;s personal token to a project-scoped token owned by the company.</li>
+<li><strong>Finish in December.</strong> The GraphQL cut is on a public holiday, and the February cut lands on a Monday. Neither is a good time to discover a broken deploy path.</li>
+</ul>
+<h2>A worked example</h2>
+<p>An illustrative composite. A seed-stage company with six engineers uses CircleCI for builds. An agency built the first version of the product and left 18 months ago. Nobody has looked at CI beyond the config file.</p>
+<p>The search takes about three hours. It finds three callers. A Slack slash command, hosted on a small serverless function, triggers staging deploys through the v1.1 branch endpoint using a personal token belonging to the agency&#39;s lead developer. A nightly script on an old utility server retries failed builds through the v1 retry endpoint. An internal release dashboard reads build status through GraphQL Unstable.</p>
+<p>The fixes take an engineer a day and a half: the Slack command moves to the v2 pipeline endpoint with a project token, the retry script is deleted because flaky tests should be fixed rather than retried at night, and the dashboard moves to v3 reads. The agency token is revoked. The team adds the three callers to a short integrations list in their runbook.</p>
+<p>Without the search, the dashboard breaks on January 1, the Slack deploy breaks on February 1, and both get diagnosed under pressure.</p>
+<h2>What this says about your setup</h2>
+<p>A deprecation like this is a cheap test of operational health. If you can list every system that calls a given vendor in under an hour, you are in good shape. If you cannot, the gap is the same one that shows up in technical diligence, vendor changes and the day a key engineer leaves. Our post on <a href="/post-vendor-abstraction-layer">vendor abstraction layers</a> covers when it is worth wrapping vendor calls, and the <a href="/post-ai-model-deprecation-risk">AI model deprecation risk</a> post applies the same thinking to model providers.</p>
+<p>If you want someone to run that inventory across CI, cloud and third-party tools, a <a href="/teardown">technical teardown</a> covers it, and you can <a href="/book-a-call">book a call</a> to talk through your setup.</p>
+<h2>FAQ</h2>
+<h3>Are all CircleCI v1 endpoints going away?</h3>
+<p>No. This notice covers nine specific trigger, retry and SSH rerun endpoints in v1 and v1.1. CircleCI states other v1 and v1.1 endpoints are not affected by it. Watch the changelog for further notices.</p>
+<h3>We use CircleCI Server. Does this affect us?</h3>
+<p>The GraphQL Unstable shutdown does not affect Server customers. The v1 and v1.1 trigger and rerun removal does, and Server customers must migrate to the v2 endpoints because v3 is cloud only.</p>
+<h3>Will there be a brownout before the cut?</h3>
+<p>Neither notice lists brownout dates. Plan as if the first failure you see is the real one.</p>
+<h3>Is it worth replacing CircleCI instead?</h3>
+<p>Not because of this. Changing CI providers is a much bigger project than updating a handful of API calls. Decide on CI providers for cost and fit, not because one deprecation landed. See our <a href="/pricing">pricing</a> if you want help making that call properly.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
