@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your busiest table hit 100M rows. Partition, archive, or leave it? — Fraction</title>
+  <meta name="description" content="Your biggest Postgres table is huge. When partitioning pays off, when archiving is enough, and when a well-indexed table is just fine." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Your busiest table hit 100M rows. Partition, archive, or leave it? — Fraction" />
+  <meta property="og:description" content="Your biggest Postgres table is huge. When partitioning pays off, when archiving is enough, and when a well-indexed table is just fine." />
+  <meta property="og:url" content="https://getfractioncto.com/post-table-hit-100m-rows-partition-or-archive" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-09T03:27:13.867Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Decisions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your busiest table hit 100M rows. Partition, archive, or leave it? — Fraction" />
+  <meta name="twitter:description" content="Your biggest Postgres table is huge. When partitioning pays off, when archiving is enough, and when a well-indexed table is just fine." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-table-hit-100m-rows-partition-or-archive" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your busiest table hit 100M rows. Partition, archive, or leave it?",
+  "description": "Your biggest Postgres table is huge. When partitioning pays off, when archiving is enough, and when a well-indexed table is just fine.",
+  "datePublished": "2026-12-09T03:27:13.867Z",
+  "dateModified": "2026-12-09T03:27:13.867Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-table-hit-100m-rows-partition-or-archive"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Decisions",
+  "wordCount": 1043,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Your busiest table hit 100M rows. Partition, archive, or leave it?", "item": "https://getfractioncto.com/post-table-hit-100m-rows-partition-or-archive" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Decisions</span>
+      <h1>Your busiest table hit 100M rows. Partition, archive, or leave it?</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>5 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Someone runs a count on your biggest table and it comes back with eight zeroes. The group chat lights up. &quot;We need to partition this.&quot; Maybe. More likely you need to answer a simpler question first: do you ever need to delete old rows from this table, and is it slow for a reason that row count alone explains?</p>
+<p>Short answer. If you have a time-based retention or archival need, range-partition by time so you can detach and drop old data cheaply. If you do not, a well-indexed table at 100 million rows is often fine for years, and partitioning adds operational weight you will carry forever. Reach for partitioning to make deletion cheap, not because a number crossed a threshold.</p>
+<h2>Row count is not the trigger</h2>
+<p>The instinct that &quot;big table equals partition&quot; is wrong often enough to be expensive. A 500-million-row table with the right B-tree index and no need to purge history can serve point lookups and narrow range scans quickly for a long time. The thing that actually hurts is rarely the row count. It is one of three specific problems, and each has its own fix.</p>
+<p>So before you redesign storage, find out which problem you have. Partitioning solves one of them well and the other two barely at all.</p>
+<h2>The three problems people conflate</h2>
+<h3>Problem one: queries got slow</h3>
+<p>If a query is slow, the first move is almost never partitioning. It is reading the plan and fixing the index or the query. I have written before about <a href="/post-your-app-is-slow-add-a-cache-or-fix-the-query">adding a cache versus fixing the query</a> and about the <a href="/post-database-index-replica-shard">index, replica, or shard decision</a>; partitioning sits past both of those. It only speeds up queries when the planner can prune whole partitions because your filter matches the partition key. A time-range dashboard benefits. A full-table scan, or a query on a different column, does not.</p>
+<h3>Problem two: deleting old data is painful</h3>
+<p>This is the real case for partitioning. Plain deletes on a large table leave dead tuples that vacuum has to clean up, and the bigger the table, the longer that grind takes. With range partitions by time, removing a hundred million old rows is a detach-and-drop that completes almost instantly, no matter how many rows sit in the partition. If you have a retention policy - keep 13 months of events, drop the rest - this alone justifies the design.</p>
+<h3>Problem three: the table is just large and you are nervous</h3>
+<p>Nervousness is not a technical trigger. If queries are fast and you have no purge need, large is fine. Postgres runs tables far bigger than yours in production every day. Add monitoring so you see trouble coming, and spend the engineering time elsewhere.</p>
+<h2>The cost nobody mentions: migrating an existing table</h2>
+<p>Here is the part that turns a &quot;quick win&quot; into a quarter. Converting a live, already-huge table to partitions is the hard version of the job, because moving rows into partitions hits the same slow path as bulk deletes. Rough field numbers: a migration at 50 million rows is about a week of careful work with backfills and a cutover; at a billion rows it is a multi-month project. Partitioning a table before it is enormous is cheap. Doing it after is a migration with downtime risk.</p>
+<p>That asymmetry is the actual decision. If you can see a retention need coming and the table is still modest, set up partitioning now while it is a day of work. If the table is already enormous and you have no purge requirement, the migration may cost more than the problem it solves.</p>
+<h2>Archiving on its own</h2>
+<p>Archiving - copying old rows somewhere cheaper and deleting them from the hot table - can be enough without any partitioning, especially if your analytical questions live elsewhere. But archiving by deleting in batches is operationally awkward: you run it on a schedule, it fights with month-end reports, and depending on where you move the data you may not be able to query it easily later. If your old data mostly feeds reporting, the cleaner answer is often to send it to a <a href="/post-do-you-need-a-data-warehouse-yet">data warehouse</a> and keep the operational table lean, rather than hand-rolling an archive job.</p>
+<h2>How I decide in the room</h2>
+<p>Three questions. Is the table actually slow, or just big. Do you have a real retention or purge requirement. Is the table still small enough to convert cheaply. Slow: fix the index and the query first. Real purge need and still-modest size: partition by time now. Enormous already with no purge need: leave it, add monitoring, and revisit only if a retention requirement appears. The worst outcome is a team that spends a month partitioning a table whose only problem was a missing index.</p>
+<h2>FAQ</h2>
+<h3>At what row count should I partition a Postgres table?</h3>
+<p>There is no magic number. Row count alone does not justify partitioning. Partition when you need cheap removal of old data by time, or when a well-indexed single table can no longer meet your query latency and you have confirmed indexing is not the fix.</p>
+<h3>Will partitioning make my queries faster?</h3>
+<p>Only when the planner can prune partitions, which needs your query to filter on the partition key. Time-range queries benefit most. Queries on other columns, or scans across the whole range, see little or no gain and can even run slightly slower.</p>
+<h3>Is archiving old rows enough on its own?</h3>
+<p>Sometimes. If you can tolerate a scheduled batch delete and your historical data mostly feeds reporting, archiving plus good indexing can carry you. The catch is that batch deletes are awkward to operate and can interfere with period-end reports.</p>
+<h3>Should I move to NoSQL instead?</h3>
+<p>Usually not for this. If the pressure is table size and retention, Postgres partitioning handles it. The <a href="/post-do-you-need-nosql-yet">NoSQL question</a> is about data shape and access patterns, not raw row count, and switching databases to avoid a partitioning task is a much larger bet.</p>
+<p>If you are staring at a huge table and a loud group chat and cannot tell whether you have an index problem or a retention problem, that is a good half-hour conversation before anyone writes a migration. <a href="/book-a-call">Book a call</a>.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

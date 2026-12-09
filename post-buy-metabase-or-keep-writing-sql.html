@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your team keeps asking you for numbers. Buy Metabase, or keep SQL? — Fraction</title>
+  <meta name="description" content="Your team keeps asking you to pull numbers. When a BI tool like Metabase pays off, and when a read replica plus SQL is enough." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Your team keeps asking you for numbers. Buy Metabase, or keep SQL? — Fraction" />
+  <meta property="og:description" content="Your team keeps asking you to pull numbers. When a BI tool like Metabase pays off, and when a read replica plus SQL is enough." />
+  <meta property="og:url" content="https://getfractioncto.com/post-buy-metabase-or-keep-writing-sql" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-09T03:27:14.330Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Decisions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your team keeps asking you for numbers. Buy Metabase, or keep SQL? — Fraction" />
+  <meta name="twitter:description" content="Your team keeps asking you to pull numbers. When a BI tool like Metabase pays off, and when a read replica plus SQL is enough." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-buy-metabase-or-keep-writing-sql" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your team keeps asking you for numbers. Buy Metabase, or keep SQL?",
+  "description": "Your team keeps asking you to pull numbers. When a BI tool like Metabase pays off, and when a read replica plus SQL is enough.",
+  "datePublished": "2026-12-09T03:27:14.330Z",
+  "dateModified": "2026-12-09T03:27:14.330Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-buy-metabase-or-keep-writing-sql"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Decisions",
+  "wordCount": 1134,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Your team keeps asking you for numbers. Buy Metabase, or keep SQL?", "item": "https://getfractioncto.com/post-buy-metabase-or-keep-writing-sql" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Decisions</span>
+      <h1>Your team keeps asking you for numbers. Buy Metabase, or keep SQL?</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>5 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Every few days someone pings you. How many signups last week. What is revenue by plan. Which accounts churned. You write the query, paste the result, move on. Individually each takes five minutes. Together they have quietly made you the company&#39;s reporting layer, and the queue never empties. At some point you wonder whether to buy a BI tool. Good question. The answer has two parts, and the second one matters more than the tool you pick.</p>
+<p>Short answer. If a few non-technical people need to answer their own recurring questions, a self-serve BI tool like Metabase earns its place, and the open-source edition is free to self-host. But point it at a read replica, never your production database. If it is mostly you and one other technical person asking occasional questions, a replica plus saved SQL queries is cheaper and probably enough. The decision is about how many non-technical people need self-serve, not about whether SQL is beneath you.</p>
+<h2>The question under the question</h2>
+<p>&quot;Should we buy a BI tool&quot; is really two questions stacked together.</p>
+<p>The first is who needs the answers. If the people asking can read a dashboard but cannot write SQL, and they ask recurring questions, a tool pays off because it removes you from the loop. If the askers are technical, or the questions are genuinely one-off investigations, a tool adds a layer without removing much work.</p>
+<p>The second, quieter question is where the queries run. Today you are probably querying production, because that is where the data is. That is the thing to fix first, tool or no tool. Analytical queries - big scans, group-bys over months of data - compete with the queries your customers depend on, and one heavy dashboard can slow the app for everyone. This is the same failure mode as <a href="/post-your-app-is-slow-add-a-cache-or-fix-the-query">one customer&#39;s query slowing the whole app</a>, except this time you caused it with a dashboard.</p>
+<h2>Fix the database question first</h2>
+<p>Before you compare tools, stand up a read replica and point all reporting at it. A managed read replica runs roughly 50 to 300 dollars a month depending on size, and it buys you two things: reporting queries stop threatening production, and you have a safe place for a BI tool to connect to later. Even if you never buy a tool, the replica alone is usually worth it the first time a month-end report would otherwise have locked up checkout.</p>
+<p>This is also where a lot of &quot;we need a data warehouse&quot; conversations actually belong. A replica handles internal reporting for a long time. A <a href="/post-do-you-need-a-data-warehouse-yet">data warehouse</a> is for when you are combining many sources or running analytics a replica cannot keep up with, and it brings its own pipeline to build and maintain. Do not skip the cheap step to buy the expensive one.</p>
+<h2>When the BI tool earns its keep</h2>
+<p>A self-serve BI tool is worth it when several non-technical people need to answer recurring questions without you. The open-source Metabase is free to self-host, which makes the entry cost low. The real costs show up as you grow: cloud plans charge a base fee plus a per-user rate, and everyone who signs in counts as a billable user, so the price tracks the number of viewers, not the number of dashboards. Moving up a tier for single sign-on or embedding can roughly double both the base and the per-seat rate. None of that is a reason to avoid it. It is a reason to count your expected viewers before you pick a plan.</p>
+<p>The value is real: people stop waiting on you, questions get answered the moment they are asked, and the common ones become saved dashboards. The failure mode is buying the tool and pointing it at production anyway, or buying it for two technical users who were perfectly happy writing SQL.</p>
+<h2>When SQL and a replica are enough</h2>
+<p>If the asking is mostly you and another engineer, keep writing SQL against the replica and save the queries you run often. You keep full control, you pay only for the replica, and you avoid a per-seat bill for a tool two people would use. Many teams run this way well past their first revenue, and the discipline of saved, named queries beats a sprawl of dashboards nobody trusts - which is its own <a href="/post-three-dashboards-three-numbers">well-worn failure</a>, where three tools show three different customer counts.</p>
+<p>The signal to graduate is simple: when non-technical people start asking the same questions on a schedule, and you are the bottleneck, buy the tool. Until then you are paying for seats to solve a problem you do not have yet.</p>
+<h2>How I decide in the room</h2>
+<p>Two questions decide it. Who is asking, technical or not. How often, recurring or one-off. Non-technical people asking recurring questions: get the replica, then add a self-serve tool. Technical people asking occasional questions: replica plus saved SQL. Either way the replica comes first, because querying production for reports is a problem you want to end regardless of which path you take. And if the honest answer is that you need a person, not a tool, that is the <a href="/post-first-data-hire-yet">first data hire question</a>, not a software purchase.</p>
+<h2>FAQ</h2>
+<h3>Is self-hosted Metabase really free?</h3>
+<p>The open-source edition has no license fee, so self-hosting is free of software cost. You still pay for the server it runs on, a read replica to query, and your own time to maintain it. The license is the cheap part; the infrastructure and upkeep are the real bill.</p>
+<h3>Why not just let the BI tool query production?</h3>
+<p>Because reporting queries are heavy and compete with customer traffic. A single large dashboard query can slow or lock parts of your app. Point any BI tool, and any reporting SQL, at a read replica so analytics never threatens the database your product runs on.</p>
+<h3>When is a data warehouse the right step instead?</h3>
+<p>When you are joining several data sources, or your reporting outgrows what a replica can serve. A warehouse adds a data pipeline to build and run, so it is a bigger commitment. For most early teams a read replica handles internal reporting for a long time first.</p>
+<h3>Does a BI tool replace knowing SQL?</h3>
+<p>No. Tools like Metabase let non-technical people click to build questions, but technical users still drop to SQL for anything complex, and performance can suffer on very large or heavily filtered queries. The tool widens who can ask; it does not remove SQL.</p>
+<p>If you are the company&#39;s query engine and are not sure whether the fix is a replica, a tool, or a hire, that is exactly the kind of call we are built for. <a href="/book-a-call">Book a call</a> and we will map it to your team size.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
