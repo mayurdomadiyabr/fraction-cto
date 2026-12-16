@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Choosing a transactional email provider — Fraction</title>
+  <meta name="description" content="How to choose a transactional email provider, why SPF, DKIM and DMARC matter more than the vendor, and the costs that show up later." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Choosing a transactional email provider — Fraction" />
+  <meta property="og:description" content="How to choose a transactional email provider, why SPF, DKIM and DMARC matter more than the vendor, and the costs that show up later." />
+  <meta property="og:url" content="https://getfractioncto.com/post-choosing-a-transactional-email-provider" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-16T04:00:49.512Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Vendors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Choosing a transactional email provider — Fraction" />
+  <meta name="twitter:description" content="How to choose a transactional email provider, why SPF, DKIM and DMARC matter more than the vendor, and the costs that show up later." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-choosing-a-transactional-email-provider" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Choosing a transactional email provider",
+  "description": "How to choose a transactional email provider, why SPF, DKIM and DMARC matter more than the vendor, and the costs that show up later.",
+  "datePublished": "2026-12-16T04:00:49.512Z",
+  "dateModified": "2026-12-16T04:00:49.512Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-choosing-a-transactional-email-provider"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Vendors",
+  "wordCount": 1016,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Choosing a transactional email provider", "item": "https://getfractioncto.com/post-choosing-a-transactional-email-provider" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Vendors</span>
+      <h1>Choosing a transactional email provider</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>5 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>Transactional email is the plumbing nobody thinks about until a password reset does not arrive and a customer cannot log in. Then it becomes the only thing that matters. The decision founders agonize over is which provider to use. The decision that actually determines whether your email works is whether you set up authentication correctly, and most of the time the provider is the smaller half of the question.</p>
+<h2>Authentication is the real decision, not the vendor</h2>
+<p>In 2024 the major inbox providers, Gmail, Yahoo, and Microsoft, tightened the rules on senders, and those rules are now simply the cost of entry. If you send from a domain without the right DNS records, your mail gets throttled or dropped at the gate, no matter which provider you pay.</p>
+<p>The three records that matter:</p>
+<ul>
+<li>SPF, which says which servers are allowed to send for your domain.</li>
+<li>DKIM, which cryptographically signs your mail so the recipient can verify it was not forged.</li>
+<li>DMARC, which tells inbox providers what to do with mail that fails the first two, and gives you reports on who is sending as you.</li>
+</ul>
+<p>The practical path is to publish SPF and DKIM through whatever provider you choose, confirm they pass consistently, then roll DMARC forward from monitoring to a quarantine policy and eventually to reject. Skip this and you are blaming a provider for a problem you created in your DNS.</p>
+<p>This is exactly the kind of setup that is cheap to do right at the start and painful to retrofit after your domain reputation has been damaged. It belongs on the same checklist as any other piece of founding infrastructure.</p>
+<h2>Match the provider to your team, not to a leaderboard</h2>
+<p>Once authentication is handled, the providers are more alike than the comparison blogs suggest. The honest way to choose is to match the tool to your situation rather than to a ranking.</p>
+<ul>
+<li>If deliverability and clear monitoring are your priority and you will pay a bit more for them, Postmark is the long-standing pick for exactly that reputation.</li>
+<li>If developer experience and fast setup matter most and you want modern tooling, Resend is built around that and gets teams sending quickly.</li>
+<li>If you are already deep in AWS and cost at scale is the driver, Amazon SES is the cheapest option by a wide margin, at the price of doing more of the setup and monitoring yourself.</li>
+</ul>
+<p>None of these is a wrong answer. The wrong answer is spending two weeks on the choice when the differences, for a startup sending modest volume, come down mostly to setup effort and price. This is a classic <a href="/post-vendor-bake-off">vendor bake-off you should timebox</a>: define what you actually need, try two, and move on.</p>
+<h2>The costs that show up later</h2>
+<p>The sticker price per thousand emails is the part everyone compares and the part that matters least early on. The costs that bite later are different:</p>
+<ul>
+<li>Reputation is shared and slow to rebuild. If you blast a bad list or let your app send spammy volumes, you can poison your sending domain, and no provider switch fixes that quickly. Consider sending bulk marketing from a subdomain so a mistake there does not sink your password resets.</li>
+<li>Lock-in is low but not zero. Templates, suppression lists, and webhook integrations all have to move if you switch. Keep your own copy of your templates and your suppression list so a migration is a weekend, not a rebuild.</li>
+<li>Monitoring is on you regardless of vendor. You need to know your bounce and complaint rates and act on them, because the inbox providers watch those numbers even when you do not.</li>
+</ul>
+<p>The same discipline applies here as to any outside service you depend on: the real question is total cost of ownership and what happens when it goes wrong, not the headline rate. It is worth treating with the same care as a <a href="/post-build-billing-or-use-stripe">build-or-buy decision on billing</a>, where the convenience is real but so is the dependency.</p>
+<h2>A setup that will not embarrass you</h2>
+<p>If you want a path that works for almost any early-stage product:</p>
+<ol>
+<li>Pick one reputable provider based on the fit above. Do not overthink it.</li>
+<li>Publish SPF and DKIM, verify they pass, then stage DMARC from monitoring to enforcement.</li>
+<li>Send transactional mail, such as resets, receipts, and notifications, from your main domain, and bulk mail from a subdomain.</li>
+<li>Watch bounce and complaint rates from week one and keep your list clean.</li>
+<li>Keep your own copy of templates and suppression data so you are never trapped.</li>
+</ol>
+<p>Do that and email becomes the boring, reliable plumbing it is supposed to be, which is the highest compliment infrastructure can earn.</p>
+<h2>FAQ</h2>
+<h3>Which transactional email provider is best for a startup?</h3>
+<p>There is no single best. Postmark is known for deliverability, Resend for developer experience, and Amazon SES for low cost at scale. For modest volume the practical differences are small once authentication is set up correctly, so choose on fit and setup effort.</p>
+<h3>Do I really need SPF, DKIM, and DMARC?</h3>
+<p>Yes. The major inbox providers now effectively require them, and mail from a domain without them gets throttled or dropped. They are the single biggest factor in whether your email lands, far more than the choice of provider.</p>
+<h3>Should marketing and transactional email use the same domain?</h3>
+<p>It is safer to send bulk marketing from a subdomain and keep transactional mail on your main domain. That way a reputation problem caused by a marketing blast does not take down the password resets and receipts your product depends on.</p>
+<h3>How do I avoid getting locked into a provider?</h3>
+<p>Keep your own copy of your email templates and your suppression list, and keep the sending logic behind a thin internal interface. Switching providers then becomes a configuration and DNS change rather than a rewrite.</p>
+<p>If email deliverability is biting you or you want a sanity check on a provider choice, <a href="/book-a-call">book a call</a> and bring your current setup.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
