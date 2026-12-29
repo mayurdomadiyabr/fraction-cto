@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One customer, two accounts, and a ticket saying the data is gone — Fraction</title>
+  <meta name="description" content="Why one customer ends up with two accounts, why auto-linking by email is risky, and how to merge duplicate users without losing data." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="One customer, two accounts, and a ticket saying the data is gone — Fraction" />
+  <meta property="og:description" content="Why one customer ends up with two accounts, why auto-linking by email is risky, and how to merge duplicate users without losing data." />
+  <meta property="og:url" content="https://getfractioncto.com/post-same-customer-two-accounts" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-29T02:43:22.722Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Pattern recognition" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="One customer, two accounts, and a ticket saying the data is gone — Fraction" />
+  <meta name="twitter:description" content="Why one customer ends up with two accounts, why auto-linking by email is risky, and how to merge duplicate users without losing data." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-same-customer-two-accounts" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "One customer, two accounts, and a ticket saying the data is gone",
+  "description": "Why one customer ends up with two accounts, why auto-linking by email is risky, and how to merge duplicate users without losing data.",
+  "datePublished": "2026-12-29T02:43:22.722Z",
+  "dateModified": "2026-12-29T02:43:22.722Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-same-customer-two-accounts"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Pattern recognition",
+  "wordCount": 1384,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "One customer, two accounts, and a ticket saying the data is gone", "item": "https://getfractioncto.com/post-same-customer-two-accounts" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Pattern recognition</span>
+      <h1>One customer, two accounts, and a ticket saying the data is gone</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>If a customer says their data has disappeared, check whether they have two accounts before you look for lost data. It often happens when someone signs up with an email and password, comes back later, clicks &quot;Continue with Google&quot;, and lands in a fresh, empty account. Nothing was deleted. Your app decided that the same human was two people. The remedy is to link the logins safely, merge the accounts you already have with care, and change signup so it stops happening.</p>
+<p>The careful part is real. Joining accounts because two emails match is a well-known way to let one person into another person&#39;s account.</p>
+<h2>How one person becomes two</h2>
+<ul>
+<li><strong>Two ways to log in.</strong> An email signup in January and a Google login in March. Many login systems treat these as unrelated unless told otherwise. Auth0, for example, says in its <a href="https://auth0.com/docs/manage-users/user-accounts/user-account-linking">account linking documentation</a> that it treats all identities as separate by default.</li>
+<li><strong>Capital letters and stray spaces.</strong> <code>Sam@acme.com</code> and <code>sam@acme.com</code> saved as two different users, because the address was stored exactly as typed.</li>
+<li><strong>Hidden email addresses.</strong> Sign in with Apple lets a user hide their real address and gives you a relay address. It will not match the one they used before.</li>
+<li><strong>Work and personal.</strong> Someone tried the product with a personal address, and then their company bought it and invited the work address.</li>
+<li><strong>An invite that ignored the existing account.</strong> A colleague invites <code>sam@acme.com</code>, and the invite flow creates a new user without checking.</li>
+</ul>
+<h2>What it costs you</h2>
+<p>The support ticket is the visible part. The rest is quieter:</p>
+<ul>
+<li>Two subscriptions for one person, and a refund request when they notice.</li>
+<li>A trial that can be restarted forever by switching login method.</li>
+<li>User counts that are too high and retention that looks worse than it is, because the first account appears to have left. This is one route to <a href="/post-three-dashboards-three-numbers">three dashboards with three customer counts</a>.</li>
+<li>Privacy requests that are only half done. If someone asks you to delete their data and you delete one of two accounts, you have not done what they asked.</li>
+</ul>
+<h2>Find out how many you have</h2>
+<p>Ask for three counts:</p>
+<ol>
+<li>Users whose email is the same once you lowercase it and trim spaces.</li>
+<li>Users who share a billing customer, a phone number, or a full name inside the same company account.</li>
+<li>Support tickets in the past three months containing phrases like &quot;my data is gone&quot;, &quot;empty account&quot;, or &quot;can&#39;t see my projects&quot;.</li>
+</ol>
+<p>The first is exact. The second will include false matches, so treat it as a list to look at rather than a list to merge. The third tells you how much it hurts. If all three are near zero, fix signup and move on.</p>
+<h2>Stop new ones first</h2>
+<p>Do this before any merging, or you will be cleaning up while the tap is running.</p>
+<p><strong>Store emails in one form.</strong> Lowercase and trim before saving, and add a rule in the database so that two users cannot share an address. Existing duplicates have to be resolved before that rule can be switched on, so have your engineer apply the cleaning to new signups now and add the rule afterwards.</p>
+<p>Do not go further and strip dots or plus signs from addresses. That is how Gmail works, not how email works in general, and at another provider those can be different people.</p>
+<p><strong>Recognize the person at the door.</strong> When somebody uses &quot;Continue with Google&quot; and that email already has a password account, do not create a second account silently, and do not join them silently either. Show a message: &quot;You already have an account with this email. Log in with your password once to connect Google.&quot; It is one extra step, one time.</p>
+<p><strong>Check on invite too.</strong> If the invited address exists, attach the existing user to the new team.</p>
+<h2>Why automatic linking is dangerous</h2>
+<p>Suppose your app lets people sign up with an email and password without confirming the address. An attacker registers with your future customer&#39;s email and waits. Months later the real person arrives and clicks &quot;Continue with Google&quot;. Your app sees a matching email and helpfully joins the two. The attacker&#39;s password still works, and now it opens the real customer&#39;s account.</p>
+<p>The reverse also exists: a login provider that passes along an email address it never verified. An attacker claims an address there, and your app trusts it.</p>
+<p>So the rule is simple to state. Link only when the person has just proved control of both logins. Auth0&#39;s documentation gives the same advice: request authentication for both accounts before linking. If you want one safe shortcut to discuss with your engineer, it is linking when both sides have a verified email, from providers you have deliberately decided to trust. An unverified address on either side should always mean asking.</p>
+<p>If you are using a login provider, much of this is a setting or a documented flow rather than code you write. That is one of the better arguments for <a href="/post-build-your-own-auth">buying your login instead of building it</a>.</p>
+<h2>Merging the accounts you already have</h2>
+<p>Merging is hard to undo, so treat it as a small project, not a query somebody runs on a Friday.</p>
+<p><strong>Pick the survivor by rule.</strong> The account with the active subscription wins. If neither or both have one, choose the older account with real activity. Write it down so that support and engineering give the same answer.</p>
+<p><strong>List everything a user can own.</strong> Projects, files, comments, team roles, API keys, billing records, notification settings, consent choices. The usual failure is moving the obvious items and leaving behind something nobody thought of. Login tools may not cover this either: Auth0 notes that metadata from the secondary account is discarded when accounts are linked, unless you merge it yourself.</p>
+<p><strong>Decide what happens on conflict.</strong> If the two accounts have different roles in the same team, never quietly take the higher one. If one opted out of marketing, the opt-out wins.</p>
+<p><strong>Never merge across companies without asking.</strong> A person&#39;s work account belongs, in practice, to their employer. Joining it with a personal account can hand company data to someone after they leave. Leave these separate and let the person switch between them.</p>
+<p><strong>Mark, do not delete.</strong> Keep the losing account as &quot;merged into&quot; the other, with a record of what moved, for at least a few weeks. If a customer says something is missing, you can answer.</p>
+<p>Do the first ten by hand, with the customer&#39;s agreement. You will discover the item you forgot to list. Only then decide whether the volume justifies a tool. For many early products, a written support procedure is enough.</p>
+<h2>What to do this week</h2>
+<ol>
+<li>Get the three counts.</li>
+<li>Lowercase and trim emails on every signup and invite.</li>
+<li>Find out what your app does today when a Google login matches an existing password account. Try it yourself with a spare address. It takes five minutes, and it is the most useful test here.</li>
+<li>Check whether email addresses are verified before an account can be used.</li>
+</ol>
+<p>If step 3 joins the accounts without asking you to prove anything, treat it as a security fix and move it to the front of the queue. If you want somebody outside the team to check the login flow, a <a href="/teardown">technical teardown</a> covers it, and you can <a href="/book-a-call">book a call</a> if you have already found something worrying.</p>
+<h2>FAQ</h2>
+<h3>Can support simply change the email on one account?</h3>
+<p>Sometimes, and it is the wrong habit. It leaves the data in two places, and an email change made on request is a classic way to steal an account. If you do it, verify the person through both addresses first.</p>
+<h3>Should we remove social login to avoid all this?</h3>
+<p>No. It removes one cause and annoys people who rely on it. Handling the match properly at login solves the same problem.</p>
+<h3>Do both accounts need to be deleted when someone asks for erasure?</h3>
+<p>If both hold that person&#39;s data, assume yes, and get legal advice for your situation. This is why the search should cover every account that belongs to a person, not only the one they wrote from.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

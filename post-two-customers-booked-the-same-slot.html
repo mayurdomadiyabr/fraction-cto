@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Two customers booked the same slot. Your database let them — Fraction</title>
+  <meta name="description" content="Why double bookings and overselling happen, which fixes only hide the problem, and how to make the database refuse the second order." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Two customers booked the same slot. Your database let them — Fraction" />
+  <meta property="og:description" content="Why double bookings and overselling happen, which fixes only hide the problem, and how to make the database refuse the second order." />
+  <meta property="og:url" content="https://getfractioncto.com/post-two-customers-booked-the-same-slot" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-29T02:43:22.390Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Pattern recognition" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Two customers booked the same slot. Your database let them — Fraction" />
+  <meta name="twitter:description" content="Why double bookings and overselling happen, which fixes only hide the problem, and how to make the database refuse the second order." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-two-customers-booked-the-same-slot" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Two customers booked the same slot. Your database let them",
+  "description": "Why double bookings and overselling happen, which fixes only hide the problem, and how to make the database refuse the second order.",
+  "datePublished": "2026-12-29T02:43:22.390Z",
+  "dateModified": "2026-12-29T02:43:22.390Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-two-customers-booked-the-same-slot"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Pattern recognition",
+  "wordCount": 1368,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Two customers booked the same slot. Your database let them", "item": "https://getfractioncto.com/post-two-customers-booked-the-same-slot" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Pattern recognition</span>
+      <h1>Two customers booked the same slot. Your database let them</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>When two customers buy the last item or book the same slot, the cause is almost always the same: your code checked that it was free, then saved the order as a separate step, and a second customer slipped in between. A faster server will not fix it. The database has to refuse the second one, with a rule it enforces itself. That is often a small change, and it matters most on your busiest day.</p>
+<p>The bug is called a race condition. It is awkward for a founder because nobody can reproduce it. Your engineer clicks through the booking flow, it works, and the ticket is closed as a one-off.</p>
+<h2>What is actually happening</h2>
+<p>Picture a salon with one 3pm slot left and two people looking at it.</p>
+<ol>
+<li>Priya&#39;s request asks the database: is 3pm free? Yes.</li>
+<li>Tom&#39;s request asks the same thing a fraction of a second later. Also yes, because Priya&#39;s booking is not saved yet.</li>
+<li>Priya&#39;s booking is saved.</li>
+<li>Tom&#39;s booking is saved.</li>
+</ol>
+<p>Each step is correct on its own. The mistake is assuming nothing can happen between the question and the answer being used. With ten users, nothing does. After a newsletter goes out, or when tickets open at noon, many people do the same thing in the same second and the gap gets hit.</p>
+<p>The same shape appears in places that do not look like booking:</p>
+<ul>
+<li>A discount code limited to 100 uses that was used 107 times.</li>
+<li>A credit balance that went below zero because two requests spent it together.</li>
+<li>Two people claiming the same username or invite.</li>
+<li>A customer who double-clicked &quot;Pay&quot; and has two orders.</li>
+<li>Two support agents who both approved the same refund.</li>
+</ul>
+<p>If your product has a limit of any kind, there is a version of this for you.</p>
+<h2>Fixes that look right and are not</h2>
+<p><strong>Check again just before saving.</strong> This makes the gap smaller. It does not close it. The bug becomes rarer and harder to find, which is arguably worse.</p>
+<p><strong>Disable the button after one click.</strong> Do this anyway, because it helps with double-clicks. It does nothing about two different people, two browser tabs, or a direct call to your API.</p>
+<p><strong>Add a lock inside the application.</strong> This works while you have exactly one copy of the app running. The day you add a second server, each has its own lock and neither knows about the other. It is the same trap as <a href="/post-second-server-jobs-ran-twice">scheduled jobs that ran twice</a>.</p>
+<p><strong>Move to a bigger server.</strong> Requests finish faster, so the gap is shorter. You have paid to make the bug less frequent.</p>
+<h2>Fixes that work</h2>
+<p>All of the real fixes move the decision into the database, which is the one place every request passes through. Your engineer will know these. What helps is knowing which one fits your product.</p>
+<h3>One of a kind: a unique rule</h3>
+<p>For a numbered seat, a username, or one booking per slot, tell the database that the combination must be unique. When the second request arrives, the save fails, and the app shows &quot;sorry, that has just gone.&quot; There is no gap, because checking and saving are the same action.</p>
+<h3>Time ranges that must not overlap</h3>
+<p>Rentals, rooms, and appointments of different lengths need more than uniqueness, since 2:00 to 3:00 and 2:30 to 3:30 are different values that still clash. PostgreSQL can enforce this directly with an exclusion constraint, and its <a href="https://www.postgresql.org/docs/current/rangetypes.html">documentation on range types</a> uses a meeting room reservation as the example. If your team is on Postgres and wrote overlap checks by hand, ask why.</p>
+<h3>Limited quantity: change it in one step</h3>
+<p>For stock, tickets, or credits, do not read the number, subtract one in code, and write it back. Ask the database to reduce the count by one only if it is above zero, in a single statement. If it reports that nothing changed, you are sold out.</p>
+<h3>Several things must be true together: lock the row</h3>
+<p>Sometimes the rule needs a look at several records before deciding. Then the code can lock the relevant row, so a second request waits its turn. PostgreSQL&#39;s <a href="https://www.postgresql.org/docs/current/explicit-locking.html">locking documentation</a> covers this, along with the risk: two requests that each wait for the other will deadlock, and the database will cancel one of them. Keep the locked section short, and never call a payment provider while holding a lock. A slow card payment would then block everyone else who wants that item.</p>
+<h2>The part that is a business decision</h2>
+<p>Payment takes time. Between &quot;I want the last one&quot; and &quot;the card went through&quot; there may be a minute or more. Who owns the item during that minute? That is your call, and there are three honest answers.</p>
+<ul>
+<li><strong>Hold it, with a timer.</strong> The item is reserved for, say, ten minutes, and released if payment does not arrive. Good for events, travel, and appointments. You need a job that releases expired holds, and you need to notice when that job stops running.</li>
+<li><strong>First to pay wins.</strong> Nobody holds anything. Simple, and it means someone will occasionally pay for something that has gone, so the refund has to be automatic. Acceptable for low-value items where that is rare.</li>
+<li><strong>Oversell on purpose.</strong> Accept more than you have because some people cancel, or because you can restock. This is a legitimate policy if you chose it, wrote it down, and know what you offer the person who misses out.</li>
+</ul>
+<p>The trouble starts when nobody chose, and the code picked the third option by accident.</p>
+<h2>How to test it</h2>
+<p>Clicking through the flow proves nothing. Ask for an automated test that sends, for example, fifty purchase requests at the same moment for one remaining item, and confirms that exactly one succeeds and forty-nine get a polite refusal. It should run against the same type of database you use in production, since behavior differs between them.</p>
+<p>Then check the past. Ask for a query that lists every slot with more than one booking, every item sold beyond its stock, and every code used past its limit. If the list is empty, you have lost nothing. If it has thirty rows, you have learned that support has been quietly handling this for months.</p>
+<p>Do this before a launch, a sale, or a press mention. It belongs on the same list as <a href="/post-load-test-before-launch">a load test before launch</a>, and it catches something different: a load test asks whether the system stays up, while this asks whether it stays correct.</p>
+<h2>When it already happened</h2>
+<p>Contact both customers the same day. Decide the rule in advance, and earliest confirmed payment is the easiest to defend. Offer the other person a real alternative and a refund without making them ask. Then have your engineer write down the two timestamps. If they are within a second or two, you have this bug. If they are hours apart, you have a different one, possibly <a href="/post-customers-see-old-data-after-saving">customers seeing old data after a save</a>.</p>
+<p>One such bug in checkout often means others nearby, because the same person wrote them with the same assumption. A <a href="/teardown">technical teardown</a> looks for that kind of pattern across the codebase. If you have a launch date and are not sure what will hold, <a href="/book-a-call">book a call</a> before it rather than after.</p>
+<h2>FAQ</h2>
+<h3>Is this a sign that my engineer is not good?</h3>
+<p>Not by itself. It is easy to miss, it passes ordinary testing, and AI-written code can contain it just as easily. A better signal is the response: an engineer who says &quot;the database should enforce that&quot; understands it, and one who says &quot;I cannot reproduce it&quot; needs help.</p>
+<h3>Does it matter if we are still small?</h3>
+<p>Traffic matters less than timing. Fifty customers who all receive the same &quot;booking is open&quot; email can trigger it. If your product never has two people wanting one thing, it can wait.</p>
+<h3>Will the fix slow down checkout?</h3>
+<p>A unique rule or a single conditional update adds very little work. Locks can slow things down if they are held too long, which is why payment should happen outside them.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
