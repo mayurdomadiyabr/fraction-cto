@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your URLs may be telling customers how many customers you have — Fraction</title>
+  <meta name="description" content="Numbered IDs in URLs reveal your volume and make access bugs easy to exploit. What to check first, and when to change to random IDs." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="Your URLs may be telling customers how many customers you have — Fraction" />
+  <meta property="og:description" content="Numbered IDs in URLs reveal your volume and make access bugs easy to exploit. What to check first, and when to change to random IDs." />
+  <meta property="og:url" content="https://getfractioncto.com/post-record-ids-in-your-urls" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-30T02:44:38.060Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Decisions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your URLs may be telling customers how many customers you have — Fraction" />
+  <meta name="twitter:description" content="Numbered IDs in URLs reveal your volume and make access bugs easy to exploit. What to check first, and when to change to random IDs." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-record-ids-in-your-urls" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your URLs may be telling customers how many customers you have",
+  "description": "Numbered IDs in URLs reveal your volume and make access bugs easy to exploit. What to check first, and when to change to random IDs.",
+  "datePublished": "2026-12-30T02:44:38.060Z",
+  "dateModified": "2026-12-30T02:44:38.060Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-record-ids-in-your-urls"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Decisions",
+  "wordCount": 1352,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "Your URLs may be telling customers how many customers you have", "item": "https://getfractioncto.com/post-record-ids-in-your-urls" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Decisions</span>
+      <h1>Your URLs may be telling customers how many customers you have</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>If the address of an invoice in your product ends in <code>/invoices/1042</code>, anyone who receives it can estimate how many invoices you have ever issued. That is a small embarrassment. The larger question is what happens when they change it to 1041. If they see somebody else&#39;s invoice, you have a data leak, and hiding the number will not fix it. Check that first. Then use random IDs for anything new that customers can see, and change old ones only where the number itself is a problem.</p>
+<p>You can carry out the important check yourself in ten minutes, without an engineer.</p>
+<h2>The ten-minute check</h2>
+<p>Create two test accounts in your product, as two separate companies. Do not use a real customer&#39;s account.</p>
+<ol>
+<li>In account A, create a record of each main type: an order, an invoice, a file, a project.</li>
+<li>Copy the web address of each one.</li>
+<li>Sign in to account B in a different browser.</li>
+<li>Paste each address.</li>
+</ol>
+<p>Every one of them should say &quot;not found&quot; or refuse access. If account B can see a record that belongs to A, stop reading and tell your engineer today. It means the product checks that somebody is signed in, but not that this record is theirs.</p>
+<p>Then test the less obvious routes: links to download a file or PDF, links inside emails, and the print view. These are often built later by somebody in a hurry. Your engineer should run the same test against the API directly, since a screen can hide a record that the API behind it still returns.</p>
+<h2>Random IDs do not fix a missing check</h2>
+<p>It is tempting to replace 1042 with a long random string and call the hole closed, because nobody can guess the next one. OWASP, the reference most security reviewers use, is clear on this in its <a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html">guidance</a>: even with complex identifiers, access control checks are essential. It treats random identifiers as an extra layer of defence.</p>
+<p>The reason is practical. Long IDs leak in ordinary ways. They appear in browser history, in forwarded emails, in screenshots sent to support, in log files, and in exports. A former employee has them in old messages. If knowing the ID is all it takes to open the record, every one of those places is a key.</p>
+<p>So the order matters: fix the permission check, add a test that proves it, and only then think about how the IDs look. If those checks rely on each developer remembering to add them, read <a href="/post-tenant-isolation-by-memory">tenant isolation by memory</a> next.</p>
+<h2>What the numbers give away</h2>
+<p>With the access check in place, numbered IDs are a business matter and not a security emergency. They still say more than most founders realise.</p>
+<p><strong>Your size.</strong> A prospect whose new account is number 87 knows they are not joining thousands of others, whatever the home page says.</p>
+<p><strong>Your growth.</strong> Consider a hypothetical competitor who creates one free account on the first of each month. The first is number 2,310, the next 2,365, the next 2,398. They now have your monthly sign-ups, and can see that they are slowing down, for the price of a few minutes a month.</p>
+<p><strong>Your order volume.</strong> The same trick works with order numbers, for anyone willing to buy something twice.</p>
+<p>Whether you should care depends on who is looking. A business with 87 customers and a strong product should probably just say so. A company in the middle of a fundraise may prefer that its numbers come from its own deck.</p>
+<h2>What to use instead</h2>
+<p>The usual answer is a UUID, a long identifier which looks like <code>3f0c9a52-...</code>. Two kinds are worth knowing by name, because your engineer will bring them up.</p>
+<ul>
+<li><strong>Version 4</strong> is random. It says nothing about when it was made or how many came before.</li>
+<li><strong>Version 7</strong> starts with a timestamp, so new ones sort in order of creation. That is kinder to database indexes. PostgreSQL 18 can <a href="https://www.postgresql.org/docs/18/functions-uuid.html">generate both</a>. The trade is that anyone holding a version 7 ID can work out when the record was created.</li>
+</ul>
+<p>For most records a creation time is harmless. For a few it is not, such as an account whose sign-up date you would rather keep private.</p>
+<p>Neither kind should serve as a password. A link that opens something without signing in, such as a shared document or a password reset, needs a separate secret token made for that purpose, with an expiry date and a way to cancel it.</p>
+<h2>You do not have to replace the numbers</h2>
+<p>Changing the main ID of every table in a working product is a big, risky job. Every connection between tables uses it, and so does everything outside that has stored it: integrations, spreadsheets, bookmarks.</p>
+<p>The cheaper approach is to keep the number inside and add a second, public ID:</p>
+<ol>
+<li>Add a <code>public_id</code> column to the few tables that customers can see. Fill it in for the existing rows.</li>
+<li>Use the public ID in web addresses, emails, exports and the API.</li>
+<li>Keep the number for links between tables, where nobody outside sees it.</li>
+<li>Redirect old addresses to the new ones for a while, with the same permission check, so that bookmarks keep working.</li>
+</ol>
+<p>If you have a public API, the old IDs are part of a promise to the people who built on it. Return both for a period, and announce a date before you remove the old one.</p>
+<p>For a new product, or a new table in an old one, use the better ID from the start. It costs nothing at that point.</p>
+<h2>People still need short numbers</h2>
+<p>Do not take away the invoice number. Customers read it out over the phone, and accountants expect a sequence. In many countries, tax rules require invoice numbers to run in order, so ask your accountant before changing them.</p>
+<p>The fix is to separate two jobs. The ID in the address identifies the record for the computer. The number on the page is a label for people, and it can count separately for each customer, so that everyone&#39;s first order is number 1. That gives nothing away about your total, and it is easier to read. Starting your own count at 1000 is an old trick that hides the size of a very young company, but not its growth.</p>
+<h2>What I would do this week</h2>
+<ul>
+<li>Run the two-account check, including downloads and email links.</li>
+<li>Ask for one automated test per record type that proves company B cannot open company A&#39;s record.</li>
+<li>Choose a default for new tables and write it down as a <a href="/post-architecture-decision-records-yet">short decision record</a>.</li>
+<li>Leave the old tables alone unless the numbers really bother you.</li>
+</ul>
+<p>If the check failed and you want to know how far the problem reaches, a <a href="/teardown">technical teardown</a> looks at exactly this. For a quick opinion on what your engineer has proposed, <a href="/book-a-call">book a call</a>.</p>
+<h2>FAQ</h2>
+<h3>Will a security reviewer mark us down for numbered IDs?</h3>
+<p>A good one will test whether changing the number exposes another customer&#39;s data. If it does not, numbered IDs are likely to be a minor remark at most. If it does, expect it near the top of the report.</p>
+<h3>Do random IDs slow the database down?</h3>
+<p>At early-stage sizes you are unlikely to notice. On very large tables, fully random IDs spread new rows across the whole index, which is the reason time-ordered versions exist. Your engineer can use version 7 inside the database and still show something else outside.</p>
+<h3>Is a shorter random code acceptable?</h3>
+<p>Yes, if it is long enough that guessing is impractical and the database enforces uniqueness. Short codes suit things that people type by hand. Limit how many wrong guesses one visitor may make.</p>
+<h3>We found that the check was missing. Do we have to tell customers?</h3>
+<p>Possibly. It depends on whether anyone actually reached data that was not theirs, and on the laws that apply to you. Keep the logs, fix the hole, and speak to a lawyer before deciding.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>

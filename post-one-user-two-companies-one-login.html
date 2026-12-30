@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One person, two companies, one email. Can your product cope? — Fraction</title>
+  <meta name="description" content="Why B2B products should let one login belong to several companies, how the data model changes, and what goes wrong in a late retrofit." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="One person, two companies, one email. Can your product cope? — Fraction" />
+  <meta property="og:description" content="Why B2B products should let one login belong to several companies, how the data model changes, and what goes wrong in a late retrofit." />
+  <meta property="og:url" content="https://getfractioncto.com/post-one-user-two-companies-one-login" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-30T02:44:37.526Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Decisions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="One person, two companies, one email. Can your product cope? — Fraction" />
+  <meta name="twitter:description" content="Why B2B products should let one login belong to several companies, how the data model changes, and what goes wrong in a late retrofit." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-one-user-two-companies-one-login" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "One person, two companies, one email. Can your product cope?",
+  "description": "Why B2B products should let one login belong to several companies, how the data model changes, and what goes wrong in a late retrofit.",
+  "datePublished": "2026-12-30T02:44:37.526Z",
+  "dateModified": "2026-12-30T02:44:37.526Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-one-user-two-companies-one-login"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Decisions",
+  "wordCount": 1266,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "One person, two companies, one email. Can your product cope?", "item": "https://getfractioncto.com/post-one-user-two-companies-one-login" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Decisions</span>
+      <h1>One person, two companies, one email. Can your product cope?</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>6 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>If you sell to businesses, let one login belong to more than one company from the start. It costs one extra table while you have ten customers. Added later, it means revisiting nearly every permission check in the product. If you are already past that point, you can still do it safely, but treat it as a security project and not as a sign-up tweak.</p>
+<p>The first sign is a support message: &quot;It says my email is already in use.&quot; The person writing is an outside accountant who works with two of your customers.</p>
+<h2>Who turns out to belong to two companies</h2>
+<p>Founders tend to picture a user as an employee, and employees do have one employer. The exceptions arrive sooner than expected:</p>
+<ul>
+<li>Accountants, bookkeepers and consultants who serve several of your customers.</li>
+<li>Agencies that manage the product on behalf of their clients.</li>
+<li>A founder who runs two businesses.</li>
+<li>A customer who wants a separate test workspace beside the real one.</li>
+<li>A group with three subsidiaries that must be kept apart.</li>
+<li>Your own support staff.</li>
+</ul>
+<p>The first two groups deserve special attention. An accountant who likes your product will bring it to their other clients. If the second client&#39;s invitation fails because the email is taken, you have blocked a person who was about to sell for you.</p>
+<h2>What people do when it does not work</h2>
+<p>They find ways around it, and each one costs you something.</p>
+<p><strong>Plus addresses.</strong> They sign up as <code>dana+acme@firm.example</code> and <code>dana+beta@firm.example</code>. Now one person has two passwords and two sets of notifications, and you count two users. This is the reverse of the problem in <a href="/post-same-customer-two-accounts">one customer with two accounts</a>, and it is harder to repair because it was done on purpose.</p>
+<p><strong>Shared logins.</strong> The client gives the accountant their own password. Your activity history now says the client did things the accountant did.</p>
+<p><strong>Everything in one workspace.</strong> The agency puts all of its clients in a single account. When one client leaves and asks for their data, nobody can separate it.</p>
+<h2>The change in the data model</h2>
+<p>In the simple version, the users table has a <code>company_id</code> column. One user, one company, one role.</p>
+<p>In the better version there are three things:</p>
+<ol>
+<li><strong>User:</strong> a person who can sign in. Email, password or single sign-on identity, name.</li>
+<li><strong>Company:</strong> the customer. Billing, plan, settings.</li>
+<li><strong>Membership:</strong> a row that connects one user to one company, with the role they hold there.</li>
+</ol>
+<p>Dana now has one user record and two memberships: admin at Acme, read-only at Beta. The role sits on the membership, not on the person. That single detail is what the simple version cannot express.</p>
+<p>If you are starting out, build this even if every user has exactly one membership for the first year. The interface does not have to mention it. Hide the company switcher when there is only one company to show.</p>
+<p>Products that use a hosted login service may have part of this already, often under the name &quot;organizations&quot;. Check before building your own. The comparison in <a href="/post-build-your-own-auth">building your own authentication</a> applies here as well.</p>
+<h2>Retrofitting it safely</h2>
+<p>The table is the easy part. The risk is that code all over the product asks &quot;which company does this user belong to?&quot; and expects one answer. After the change the right question is &quot;which company is this user acting in at the moment, and are they allowed to?&quot;</p>
+<p>Get this wrong and Dana sees Acme&#39;s invoices while working in Beta. That is a data leak between two of your customers, which is the reason to go slowly.</p>
+<p>A sensible order:</p>
+<ol>
+<li><strong>Create memberships beside the old column.</strong> Copy every existing user into one membership. Nothing visible changes.</li>
+<li><strong>Put the current company in one place.</strong> Every request should work out the company once, check the membership once, and hand the result to the rest of the code. If your code currently repeats this check on each page, fix that first. I wrote about why in <a href="/post-tenant-isolation-by-memory">tenant isolation that depends on memory</a>.</li>
+<li><strong>Move permission checks from the user to the membership,</strong> one area of the product at a time.</li>
+<li><strong>Write the tests that matter.</strong> A user with two memberships must not reach company B&#39;s records while acting in A, and must lose access to B the moment that membership is removed, without being signed out of A.</li>
+<li><strong>Only then allow a second membership,</strong> starting with one friendly customer.</li>
+<li><strong>Remove the old column.</strong> If it stays, somebody will use it again.</li>
+</ol>
+<p>Ask for step four by name. A demonstration where switching companies works tells you nothing about whether the wrong data can be reached.</p>
+<h2>Decisions that are yours, not the engineer&#39;s</h2>
+<p>These are product questions, and it is better to answer them before the work starts.</p>
+<ul>
+<li><strong>Where does the company appear?</strong> Putting it in the web address, as in <code>app.example.com/acme/orders</code>, means a shared link opens in the right company, and two companies can be open in two tabs. Holding it as a hidden setting means changing company in one tab also changes the other, and someone will enter data in the wrong place.</li>
+<li><strong>What do notifications say?</strong> Every email should name the company it concerns. &quot;You have a new order&quot; is useless to Dana.</li>
+<li><strong>Who pays?</strong> Each company normally pays for its own members, so Dana counts as a seat in both. If accountants help you sell, consider making outside advisers free.</li>
+<li><strong>Who controls the login?</strong> If Acme requires single sign-on or two-step verification, does that apply when Dana works in Beta? A common answer is to enforce each company&#39;s rule at the moment of entering that company.</li>
+<li><strong>What does &quot;delete user&quot; mean?</strong> An admin at Acme can remove Dana from Acme. They must not be able to delete the login itself, because Beta depends on it. Two buttons that look alike need different words.</li>
+</ul>
+<h2>When one company per user is fine</h2>
+<p>Consumer products do not need any of this. Nor do tools used only inside a single business. If customers require strict separation by contract, separate logins may even be what they prefer. Ask your next five customers one question: &quot;Does anyone outside your company need access?&quot; If two of them say yes, you have the answer.</p>
+<p>If you have been quoted for this change and the number seems too big or suspiciously small, <a href="/book-a-call">book a call</a>. To find out how many places in your code assume a single company, a <a href="/teardown">technical teardown</a> will count them.</p>
+<h2>FAQ</h2>
+<h3>How do we merge people who already have two logins?</h3>
+<p>Offer it, do not do it automatically. Let the person prove that they control both addresses, move the memberships to one login, and retire the other. Matching on names alone will eventually join two different people.</p>
+<h3>Is this the same as teams inside a company?</h3>
+<p>No. Teams divide people within one customer. Memberships connect a person to several customers. Some products need both, but build memberships first, because they are the boundary that protects one customer from another.</p>
+<h3>Should our support staff get a membership in every customer?</h3>
+<p>Avoid it. Standing access to every account is a large risk if one staff login is stolen. Grant support access per case, for a limited time, and record it where the customer can see it.</p>
+<h3>Does this affect our user numbers?</h3>
+<p>Yes. Users and memberships become two different counts. Decide which one you report, write the definition down, and use the same one with investors every time.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
