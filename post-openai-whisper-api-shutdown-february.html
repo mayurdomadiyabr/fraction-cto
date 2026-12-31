@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OpenAI shuts off the Whisper API on Feb 26. Check your captions — Fraction</title>
+  <meta name="description" content="OpenAI retires whisper-1 on February 26, 2027. What replaces it, what has no direct replacement, and an eight-week plan." />
+  <meta name="theme-color" content="#FAFAF9" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fraction" />
+  <meta property="og:title" content="OpenAI shuts off the Whisper API on Feb 26. Check your captions — Fraction" />
+  <meta property="og:description" content="OpenAI retires whisper-1 on February 26, 2027. What replaces it, what has no direct replacement, and an eight-week plan." />
+  <meta property="og:url" content="https://getfractioncto.com/post-openai-whisper-api-shutdown-february" />
+  <meta property="og:image" content="https://getfractioncto.com/og-image.png" />
+  <meta property="article:published_time" content="2026-12-31T03:14:21.756Z" />
+  <meta property="article:author" content="The founder of Fraction" />
+  <meta property="article:section" content="Vendors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenAI shuts off the Whisper API on Feb 26. Check your captions — Fraction" />
+  <meta name="twitter:description" content="OpenAI retires whisper-1 on February 26, 2027. What replaces it, what has no direct replacement, and an eight-week plan." />
+  <meta name="twitter:image" content="https://getfractioncto.com/og-image.png" />
+  <link rel="canonical" href="https://getfractioncto.com/post-openai-whisper-api-shutdown-february" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="/analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "OpenAI shuts off the Whisper API on Feb 26. Check your captions",
+  "description": "OpenAI retires whisper-1 on February 26, 2027. What replaces it, what has no direct replacement, and an eight-week plan.",
+  "datePublished": "2026-12-31T03:14:21.756Z",
+  "dateModified": "2026-12-31T03:14:21.756Z",
+  "author": {
+    "@type": "Person",
+    "name": "The founder of Fraction",
+    "url": "https://getfractioncto.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fraction",
+    "url": "https://getfractioncto.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://getfractioncto.com/og-image.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://getfractioncto.com/post-openai-whisper-api-shutdown-february"
+  },
+  "image": "https://getfractioncto.com/og-image.png",
+  "articleSection": "Vendors",
+  "wordCount": 1446,
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",   "item": "https://getfractioncto.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Writing","item": "https://getfractioncto.com/blog" },
+    { "@type": "ListItem", "position": 3, "name": "OpenAI shuts off the Whisper API on Feb 26. Check your captions", "item": "https://getfractioncto.com/post-openai-whisper-api-shutdown-february" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Fraction home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="comparison.html">Compare</a></li>
+      <li><a href="blog.html" class="active">Writing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="teardown.html">The Teardown <span class="accent-dot"></span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" stroke-linecap="round"/></svg></button>
+      <a href="book-a-call.html" class="btn btn-primary nav-cta">Book a fit call</a>
+      <button class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <div class="mm-top">
+    <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#FF6B35"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+    <button class="icon-btn menu-btn" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="comparison.html">Compare</a>
+    <a href="blog.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="teardown.html">The Teardown</a>
+  </nav>
+  <div class="mm-cta">
+    <a href="teardown.html" class="btn btn-ghost">Start with a Teardown</a>
+    <a href="book-a-call.html" class="btn btn-primary">Book a 20-min fit call</a>
+  </div>
+</div>
+
+<main>
+<section class="page-hero center" style="padding-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap">
+    <div class="article-hero">
+      <span class="post-cat">Vendors</span>
+      <h1>OpenAI shuts off the Whisper API on Feb 26. Check your captions</h1>
+      <div class="post-meta"><span>Dec 2026</span><span class="sep"></span><span>7 min read</span><span class="sep"></span><span>by The founder of Fraction</span></div>
+    </div>
+  </div>
+</section>
+<section class="section-tight" style="padding-top:8px">
+  <div class="wrap">
+    <div class="article-body reveal">
+<p>OpenAI will switch off <code>whisper-1</code>, its hosted speech-to-text model, on February 26, 2027. The <code>gpt-4o-transcribe</code> family and the audio translation endpoint go on the same day. If your product only turns a recording into plain text, moving is a small job. If it shows subtitles, highlights words as they are spoken, labels who said what, or translates uploaded recordings into English, the recommended replacement does not cover it, and you need to choose a different route in January.</p>
+<p>This catches people because transcription is seldom the product. It is a feature that somebody added two years ago, and it has worked ever since.</p>
+<h2>What stops and when</h2>
+<p>These dates come from <a href="https://developers.openai.com/api/docs/deprecations">OpenAI&#39;s deprecations page</a>, read on December 31, 2026.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Shuts down</th>
+<th>OpenAI&#39;s suggested replacement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>whisper-1</code></td>
+<td>Feb 26, 2027</td>
+<td><code>gpt-transcribe</code> or <code>gpt-live-transcribe</code></td>
+</tr>
+<tr>
+<td><code>gpt-4o-transcribe</code>, <code>gpt-4o-mini-transcribe</code></td>
+<td>Feb 26, 2027</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>gpt-4o-transcribe-diarize</code> (speaker labels)</td>
+<td>Feb 26, 2027</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>/v1/audio/translations</code></td>
+<td>Feb 26, 2027</td>
+<td><code>/v1/realtime/translations</code></td>
+</tr>
+<tr>
+<td><code>gpt-4o-mini-transcribe-2025-03-20</code></td>
+<td>Jan 20, 2027</td>
+<td>a version that itself ends on Feb 26</td>
+</tr>
+</tbody></table>
+<p>If your product also talks, look at the same page today. The text-to-speech models <code>tts-1</code>, <code>tts-1-hd</code> and <code>gpt-4o-mini-tts</code> stop on January 6, and OpenAI says that the replacement does not run on the old speech endpoint.</p>
+<p>One thing that is not going away: Whisper, the open source model. The hosted service and the free software share a name. The <a href="https://github.com/openai/whisper">open source version</a> is under the MIT licence and runs on your own machines, so a February date on OpenAI&#39;s servers does not touch it.</p>
+<h2>Which group are you in?</h2>
+<p>Ask your engineer or agency one question: &quot;What do we do with the transcript after we get it?&quot;</p>
+<h3>Plain text only</h3>
+<p>Voice notes, meeting summaries, searchable call logs. You send a file and get words back. <code>gpt-transcribe</code> is meant for this, on the same <code>/v1/audio/transcriptions</code> address, and it accepts the same 25 MB file size.</p>
+<p>It is still not a matter of changing one name. According to <a href="https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create">the API reference</a>, the new model returns <code>json</code>, while <code>whisper-1</code> could also return plain text and subtitle files. The language setting changes as well: it is now a list called <code>languages</code>, not a single <code>language</code>. Code that expects the old shape will fail or, worse, save something odd.</p>
+<h3>Subtitles or word timing</h3>
+<p>This is where people get stuck. Subtitle files and word-by-word timing were offered by <code>whisper-1</code>. OpenAI&#39;s <a href="https://developers.openai.com/api/docs/guides/speech-to-text">speech-to-text guide</a> says that the timing parameter is supported only for <code>whisper-1</code>, and the new file model does not offer the detailed format that carried it. I found no replacement from OpenAI for this in its documentation.</p>
+<p>You are in this group if you have captions on video, a player that jumps to a sentence when it is clicked, or a transcript with times beside each line.</p>
+<h3>Who said what</h3>
+<p>Speaker labels came from <code>gpt-4o-transcribe-diarize</code>. It closes on the same day, and the documentation lists no other OpenAI transcription model that labels speakers. Sales call tools, interview tools and medical note products often depend on this.</p>
+<h3>Translating recordings into English</h3>
+<p>The old endpoint took a finished file and returned English text. The suggested replacement is a live service: your software opens a session and streams audio to it. That is a different kind of build. For uploaded files, transcribing first and then translating the text with an ordinary language model may be simpler. That is my suggestion and not OpenAI&#39;s, so test the quality on your own recordings.</p>
+<h2>Your four routes</h2>
+<p><strong>1. Move to <code>gpt-transcribe</code>.</strong> Right for plain text. A small change plus testing.</p>
+<p><strong>2. Run open source Whisper yourself.</strong> It writes subtitle files, can translate into English, and has word timing, which the project labels experimental. The software is free. The servers, the queue and the person who looks after them are not. It suits teams that already run their own machines or cannot send audio to a third party.</p>
+<p><strong>3. Use a specialist transcription company.</strong> Several sell timing and speaker labels as standard features. You get a new vendor, a new contract and a new place where your customers&#39; voices are stored. If enterprise customers have a list of your subprocessors, you probably owe them <a href="/post-vendor-subprocessor-change-notice">notice of the change</a>, often 30 days. Count backwards from February 26 and that notice has to leave in late January.</p>
+<p><strong>4. Drop the feature.</strong> Check how many customers used it in the last 90 days. If the answer is four, a polite email may be the best engineering decision available.</p>
+<h2>What happens to the bill</h2>
+<p>From <a href="https://developers.openai.com/api/docs/pricing">OpenAI&#39;s pricing page</a>, as estimated cost per minute of audio:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Per minute</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Whisper</td>
+<td>$0.006</td>
+</tr>
+<tr>
+<td><code>gpt-4o-transcribe</code></td>
+<td>$0.006</td>
+</tr>
+<tr>
+<td><code>gpt-4o-mini-transcribe</code></td>
+<td>$0.003</td>
+</tr>
+<tr>
+<td><code>gpt-transcribe</code></td>
+<td>$0.0045</td>
+</tr>
+<tr>
+<td><code>gpt-live-transcribe</code></td>
+<td>$0.017</td>
+</tr>
+</tbody></table>
+<p>Suppose you process 100,000 minutes a month. Whisper costs about $600 and the new file model about $450. Coming from the mini model, you go from $300 to $450. If somebody picks the live model for recordings that are already finished, because it was listed first, you pay about $1,700 for no benefit. Ask which one was chosen, and why.</p>
+<h2>A plan for the next eight weeks</h2>
+<p><strong>This week: find the callers.</strong> Search the code for <code>whisper-1</code>, <code>transcribe</code> and <code>audio/translations</code>. Then look beyond the code: automation tools, a support bot, a script on an old server, an agency&#39;s account that uses its own key. The usage page in your OpenAI account shows which models were called, and that catches what a search misses.</p>
+<p><strong>By January 10: put each use into a group</strong> from the list above, and choose a route for each. Different features can go different ways.</p>
+<p><strong>By January 24: compare on your own audio.</strong> Take 30 real recordings that you have permission to use, including the bad ones: accents, background noise, two people talking at once, product names. Run old and new side by side. Look at names and numbers first, because a transcript that reads smoothly with a wrong amount in it is the expensive kind of mistake. This is a small version of <a href="/post-ai-feature-evals">checking an AI feature before you ship it</a>.</p>
+<p><strong>By February 7: switch a small share of traffic,</strong> keep the old path ready, and watch failures and support messages.</p>
+<p><strong>By February 14: everything moved.</strong> That leaves 12 days for surprises. Do not plan to finish on the 25th.</p>
+<p>After this date you cannot get the old results back to compare with. If you will ever need to show that quality did not fall, save the side-by-side test now.</p>
+<h2>Do not hard-wire the next one</h2>
+<p>This model will be retired as well one day. Two inexpensive habits help. Keep the model name in a setting and in one place in the code. And store transcripts in your own format, with text, times and speakers as separate fields, instead of saving whatever a provider returned. Then the next change affects one file and not your whole history. More on this in <a href="/post-ai-model-deprecation-risk">the AI model your product runs on will be retired</a>.</p>
+<p>Give one named person the job of reading provider deprecation pages each month. OpenAI announced this change on August 26, six months ahead. The notice was there. For many small teams, nobody&#39;s job was to see it.</p>
+<p>If your transcription feature falls into one of the difficult groups and you are not sure which route fits, <a href="/book-a-call">book a call</a>. If you suspect there are other dated dependencies in the product, a <a href="/teardown">technical teardown</a> will list them.</p>
+<h2>FAQ</h2>
+<h3>Will our existing transcripts disappear?</h3>
+<p>No. Text that you have saved in your own database stays there. Only new requests to the retired models fail.</p>
+<h3>What will customers see on February 26 if we do nothing?</h3>
+<p>Calls to the retired models will return errors. Whether customers see a message, an endless spinner or an empty transcript depends on how your product handles a failed request. Test that now, since it also tells you what happens during an ordinary outage.</p>
+<h3>We use Whisper through another company. Are we affected?</h3>
+<p>Ask them. If they run the open source model on their own servers, no. If they pass your audio to OpenAI, they have to move, and you want to know when and whether their output format changes.</p>
+<h3>Is self-hosting Whisper cheaper?</h3>
+<p>At low volume, usually not, once you count somebody&#39;s time. It begins to make sense with large and steady volume, or when the audio is not allowed to leave your systems. Get a quote for the running costs and the upkeep before deciding.</p>
+
+    </div>
+    <div class="article-body">
+      <div class="author-card reveal">
+        <span class="ac-av">F</span>
+        <div>
+          <div class="ac-name">The founder of Fraction</div>
+          <div class="ac-bio">Built engineering teams from 2 to 30. Killed more bad rebuilds than I've greenlit. <a href="about.html" class="link-grow" style="font-size:0.96rem">More about me <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:clamp(32px,5vw,56px)">
+  <div class="wrap">
+    <div class="callout reveal" style="text-align:center">
+      <h3 style="margin-left:auto;margin-right:auto;max-width:22ch">Not sure the call you're about to make is the right one?</h3>
+      <p style="margin:0 auto 26px">That's exactly what a 20-minute fit call is for &mdash; or a two-week Teardown if you'd rather start with a written verdict.</p>
+      <div class="ph-cta" style="justify-content:center">
+        <a href="book-a-call.html" class="btn btn-accent">Book a fit call <span class="arrow">&rarr;</span></a>
+        <a href="teardown.html" class="link-grow" style="color:#fff">Start with a Teardown <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-wide">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="6.5" r="2.2" fill="#14140F"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff"/><line x1="19" y1="4" x2="5" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Fraction</a>
+        <p style="color:var(--grey-2); max-width:30ch; margin-top:18px; font-size:0.96rem; line-height:1.5">Senior technical leadership for founders who aren't ready for a full-time CTO — and shouldn't hire one yet.</p>
+      </div>
+      <div><h5>Service</h5><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="comparison.html">Fractional vs full-time</a></li><li><a href="teardown.html">The Tech Teardown</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Writing</a></li><li><a href="book-a-call.html">Book a call</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+      <div><h5>Start here</h5><ul><li><a href="book-a-call.html">Book a 20-min fit call</a></li><li><a href="teardown.html">Start with a Teardown</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fraction · <a href="https://getfractioncto.com">getfractioncto.com</a> — no contract, no equity, cancel anytime.</span>
+      <span>Built on judgment, not hours.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js"></script>
+</body>
+</html>
